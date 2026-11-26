@@ -1,0 +1,146 @@
+/* דף החנות: ראש, מוצר מודגש, חיפוש וסינון, רשת מוצרים וחלונית מוצר.
+   כל התנועה היא הזזה ושקיפות בלבד. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===== ראש החנות ===== */
+.s-hero { position: relative; padding: 140px 0 40px; overflow: clip; }
+.s-hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 520px; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 60% at 75% 30%, rgba(86, 250, 255, .14), transparent 70%), radial-gradient(35% 55% at 20% 20%, rgba(122, 92, 255, .14), transparent 70%); }
+.s-hero-in { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.s-title { margin: 18px 0 6px; font: 700 clamp(64px, 11vw, 150px)/.9 var(--head); letter-spacing: -.02em;
+  background: linear-gradient(180deg, #fff 35%, var(--ice) 75%, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: word 1s var(--ease) .1s both; }
+.s-lead { margin: 10px 0 4px; font-size: clamp(18px, 1.8vw, 22px); color: #d3deee; animation: rise .9s var(--ease) .3s both; }
+.s-note { margin: 0; font-size: 15px; color: var(--muted); animation: rise .9s var(--ease) .4s both; }
+.s-hero .hero-eyebrow { animation-delay: 0s; }
+.octave { display: flex; gap: 8px; flex-wrap: wrap; animation: rise .9s var(--ease) .5s both; }
+.octave a, .pp-octave a { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(5, 8, 24, .6); font-weight: 600; color: #d5e0f0; transition: background-color .3s var(--ease), border-color .3s var(--ease); }
+.octave a:hover, .pp-octave a:hover { background: rgba(181, 252, 254, .07); border-color: rgba(181, 252, 254, .4); }
+.octave svg, .pp-octave svg { width: 19px; height: 19px; color: var(--ice); }
+.octave b, .pp-octave b { font-weight: 500; color: var(--muted); font-size: 14px; }
+
+/* ===== כרטיס בלי תמונה / עם תמונה ===== */
+.p-photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate;
+  background: radial-gradient(80% 90% at 50% 105%, rgba(86, 250, 255, .16), transparent 60%), linear-gradient(160deg, #0b1630, #05081a); }
+.p-photo::after { content: ""; position: absolute; inset: auto 10% 16%; height: 2px; z-index: 1; background: linear-gradient(90deg, transparent, var(--cyan), transparent); box-shadow: 0 0 16px var(--cyan); opacity: .7; }
+.p-ph { display: grid; justify-items: center; gap: 6px; transition: transform .8s var(--ease); }
+.p-ph strong { font: 700 clamp(40px, 4.4vw, 64px)/1 var(--num); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(181, 252, 254, .6); }
+.p-ph small { font-size: 14px; color: var(--teal); letter-spacing: .06em; }
+.p-ph svg { width: 76px; height: 76px; color: rgba(181, 252, 254, .55); }
+/* כשהתמונה המקורית כן נטענת: "במה" בהירה ורכה, והלבן של תמונת המוצר נמס לתוכה (הכפלה),
+   כך שהמוצר נראה מוצג ולא כמו מדבקה לבנה על רקע כהה */
+.p-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 9%; z-index: 2; opacity: 0;
+  mix-blend-mode: multiply; transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.p-photo.has-img { background: radial-gradient(120% 90% at 50% 15%, #ffffff, #e9eef5 55%, #cfd8e4); }
+.p-photo.has-img::after { opacity: .35; }
+.p-photo.has-img img { opacity: 1; }
+.p-photo.has-img .p-ph { opacity: 0; }
+.p-card:hover .p-photo.has-img img { transform: scale(1.05); }
+.p-photo.big .p-ph strong { font-size: clamp(56px, 8vw, 120px); }
+
+/* ===== המוצר המודגש ===== */
+.s-feature { padding: 10px 0 40px; }
+.s-feat { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 440px; background: linear-gradient(140deg, rgba(86,250,255,.07), rgba(122,92,255,.05) 50%, rgba(255,255,255,.01)); }
+.s-feat-visual { position: relative; overflow: hidden; display: grid; place-items: center; border-inline-end: 1px solid var(--line); }
+.s-feat-visual .p-photo { position: absolute; inset: 0; aspect-ratio: auto; background: none; }
+.s-feat-visual .p-photo::after { display: none; }
+/* במוצר המודגש: הבמה הבהירה היא חלון מעוגל באמצע, והמילה הגדולה זוהרת מאחוריו */
+.s-feat-visual .p-photo.has-img { inset: 12% 10%; border-radius: 22px; box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(181,252,254,.25), 0 0 60px rgba(86,250,255,.18);
+  background: radial-gradient(120% 90% at 50% 15%, #ffffff, #e9eef5 55%, #cfd8e4); }
+.s-feat-visual .p-photo.has-img img { padding: 6%; }
+.s-feat-visual .p-ph { opacity: 0; }   /* במודגש — המילה הגדולה מאחור מחליפה את התווית */
+.s-feat-word { position: relative; font: 700 clamp(80px, 13vw, 200px)/1 var(--num); letter-spacing: -.05em; color: transparent;
+  -webkit-text-stroke: 1.5px rgba(181, 252, 254, .5); text-shadow: 0 0 60px rgba(86, 250, 255, .25); }
+/* קרן אור שעוברת מעל המילה (הזזה בלבד; עוצרת מחוץ למסך ובזמן גלילה) */
+.s-feat-sweep { position: absolute; inset: -20% auto -20% 0; width: 30%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(181, 252, 254, .14), transparent); transform: translateX(-120%) skewX(-18deg);
+  animation: sweep 5.5s var(--ease) 1.2s infinite; }
+@keyframes sweep { 0% { transform: translateX(-120%) skewX(-18deg); } 45%, 100% { transform: translateX(420%) skewX(-18deg); } }
+.s-feat-body { padding: clamp(26px, 4vw, 52px); display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.s-feat-body h2 { margin: 0; font: 700 clamp(32px, 3.6vw, 52px)/1.05 var(--head); }
+.s-feat-body p { margin: 6px 0 10px; color: #c6d3e6; line-height: 1.75; font-size: 17px; }
+.s-feat-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.s-feat-price { font: 700 clamp(38px, 4vw, 54px)/1 var(--num); color: var(--ice); text-shadow: 0 0 30px rgba(86,250,255,.3); margin-inline-end: 10px; }
+
+/* ===== חיפוש וסינון ===== */
+.s-shop { padding: 30px 0 80px; }
+.s-tools { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.s-search { position: relative; flex: 1 1 280px; max-width: 420px; }
+.s-search svg { position: absolute; inset-inline-start: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.s-search input { width: 100%; height: 52px; padding: 0 48px 0 18px; border-radius: 999px; border: 1px solid rgba(181, 252, 254, .16); background: rgba(2, 4, 16, .6);
+  color: var(--text); font: 400 17px/1 var(--body); transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.s-search input:focus { outline: none; border-color: rgba(86, 250, 255, .6); box-shadow: 0 0 0 4px rgba(86, 250, 255, .12); }
+/* קטגוריות: "גלולה" זוהרת שמחליקה אל הכפתור הנבחר (הזזה ורוחב דרך scale) */
+.s-chips { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: rgba(5, 8, 24, .6); overflow-x: auto; scrollbar-width: none; }
+.s-chips::-webkit-scrollbar { display: none; }
+.s-chip { position: relative; z-index: 1; height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: #c4d0e3; white-space: nowrap; transition: color .3s var(--ease); }
+.s-chip .num { font-size: 13px; color: var(--muted); margin-inline-start: 4px; transition: color .3s var(--ease); }
+.s-chip[aria-pressed="true"] { color: #021018; }
+.s-chip[aria-pressed="true"] .num { color: rgba(2, 16, 24, .6); }
+.s-chip-ind { position: absolute; top: 4px; left: 0; height: 44px; width: 100px; border-radius: 999px; z-index: 0; transform-origin: left;
+  background: linear-gradient(100deg, var(--cyan), var(--ice)); box-shadow: 0 0 20px rgba(86, 250, 255, .35); transition: transform .5s var(--ease); }
+.s-count { margin: 22px 0 14px; color: var(--muted); font-size: 15px; }
+.s-count .num { color: var(--ice); font-weight: 700; }
+
+/* ===== רשת מוצרים ===== */
+.s-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.p-card[hidden] { display: none; }
+.p-link { display: flex; flex-direction: column; height: 100%; }
+.p-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
+.p-cat { font-size: 13px; font-weight: 600; color: var(--teal); letter-spacing: .06em; }
+.p-name { font: 700 22px/1.2 var(--head); color: #fff; }
+.p-desc { color: #b5c3d9; font-size: 15px; line-height: 1.55; flex: 1; }
+.p-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(181, 252, 254, .1); }
+.p-price { font: 700 26px/1 var(--num); color: var(--ice); }
+.p-more { font-size: 14px; font-weight: 600; color: #cfe; opacity: .75; transition: opacity .3s var(--ease), transform .4s var(--ease); }
+.p-card:hover .p-more { opacity: 1; transform: translateX(-4px); }
+.p-card:hover .p-ph { transform: scale(1.06); }
+/* החלפת סינון: הכרטיסים נכנסים בשקיפות והזזה קטנה, אחד אחרי השני */
+.s-grid.swap .p-card:not([hidden]) { animation: pin .55s var(--ease) both; animation-delay: calc(var(--n, 0) * 35ms); }
+@keyframes pin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.s-empty { margin: 40px 0; text-align: center; color: var(--muted); font-size: 18px; }
+
+/* ===== חלונית מוצר ===== */
+.p-panel { position: fixed; inset: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100%; max-height: none; border: 0; background: transparent; color: var(--text); overflow: hidden; }
+.p-panel::backdrop { background: rgba(1, 2, 10, .72); opacity: 0; transition: opacity .35s var(--ease); }
+.p-panel.open::backdrop { opacity: 1; }
+.pp-in {
+  position: absolute; top: 0; bottom: 0; inset-inline-end: 0; width: min(560px, 100%); overflow-y: auto; overscroll-behavior: contain;
+  background: linear-gradient(180deg, #08122b, #04060f 60%); border-inline-start: 1px solid var(--line); box-shadow: -30px 0 80px rgba(0,0,0,.5);
+  transform: translateX(-104%); transition: transform .55s var(--ease);
+}
+.p-panel.open .pp-in { transform: none; }
+.pp-close { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 3; background: rgba(5, 8, 24, .7); border: 1px solid var(--line); }
+.pp-visual .p-photo { aspect-ratio: 16 / 10; }
+.pp-body { padding: 24px 28px 36px; display: flex; flex-direction: column; gap: 10px; }
+.pp-body h2 { margin: 0; font: 700 clamp(28px, 3vw, 38px)/1.1 var(--head); }
+.pp-cat { font-size: 13px; font-weight: 600; color: var(--teal); letter-spacing: .06em; }
+.pp-price { font: 700 40px/1 var(--num); color: var(--ice); text-shadow: 0 0 30px rgba(86,250,255,.3); margin: 4px 0 8px; }
+.pp-desc p { margin: 0 0 12px; color: #c9d5e8; line-height: 1.8; font-size: 16.5px; }
+.pp-buy { --h: 58px; margin-top: 6px; font-size: 18px; }
+.pp-note { margin: 4px 0 8px; font-size: 14px; color: var(--muted); }
+.pp-octave { display: flex; gap: 8px; flex-wrap: wrap; }
+html.panel-open, html.panel-open body { overflow: hidden; }
+
+@media (max-width: 900px) {
+  .s-hero { padding-top: 110px; }
+  .s-feat { grid-template-columns: 1fr; }
+  .s-feat-visual { min-height: 220px; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+  /* בטור אחד ובלי שבירת שורות: עם שבירה, רוחב הטור נקבע לפי השורה הארוכה (הקטגוריות) ומותח את כל הדף */
+  .s-tools { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .s-search { max-width: none; flex: none; min-width: 0; }
+  .s-chips { min-width: 0; max-width: 100%; }
+  .s-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .p-body { padding: 14px 14px 16px; }
+  .p-name { font-size: 18px; }
+  .p-desc { display: none; }
+  .p-price { font-size: 21px; }
+  .p-more { display: none; }
+  .p-ph strong { font-size: 34px; }
+  .p-ph svg { width: 54px; height: 54px; }
+  /* בטלפון החלונית עולה מלמטה */
+  .pp-in { top: auto; height: min(92svh, 100%); width: 100%; border-inline-start: 0; border-top: 1px solid var(--line); border-radius: 26px 26px 0 0; transform: translateY(104%); }
+}
+@media (max-width: 380px) { .s-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .s-feat-sweep { animation: none; } .pp-in, .s-chip-ind { transition: none; } .s-title, .s-lead, .s-note, .octave { animation: none; } }

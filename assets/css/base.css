@@ -1,0 +1,126 @@
+/* בסיס משותף לכל הדפים החדשים של yochananuri.com — כיוון "אולפן בלילה".
+   צבעים: שחור-כחול עמוק של המותג (#010115), טורקיז הלוגו, תכלת זוהר, ושני צבעי הגלים מתמונת הפתיחה (סגול וורוד).
+   גופנים: "אבסולוטי" לכותרות ו"פלוני" לטקסט (שניהם כבר באתר, באותה כתובת), Space Grotesk לספרות. */
+
+:root {
+  --bg: #02030d;
+  --bg-2: #060a1f;
+  --panel: rgba(255, 255, 255, .035);
+  --line: rgba(181, 252, 254, .14);
+  --text: #eef6ff;
+  --muted: #9aa8c2;
+  --teal: #4fb3b6;      /* צבע הלוגו */
+  --ice: #b5fcfe;       /* צבע ההדגשה של האתר */
+  --cyan: #56faff;
+  --violet: #7a5cff;    /* מהגלים בתמונת הפתיחה */
+  --rose: #ff4d8d;
+  --glow: 0 0 24px rgba(86, 250, 255, .35), 0 0 64px rgba(86, 250, 255, .12);
+  --r: 22px;
+  --ease: cubic-bezier(.22, .8, .2, 1);
+  --head: "Heebo", "Assistant", system-ui, sans-serif;
+  --body: "Assistant", system-ui, "Segoe UI", Arial, sans-serif;
+  --num: "Space Grotesk", "Assistant", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 18px/1.65 var(--body);
+  overflow-x: clip;               /* בלי גלילה הצידה בשום מסך */
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgba(86, 250, 255, .3); }
+
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+/* קישור "דילוג לתוכן" למקלדת: מוסתר עד שמגיעים אליו */
+.skip { position: fixed; top: 10px; inset-inline-start: 10px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--ice); color: #021018; font-weight: 600; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.num { font-family: var(--num); font-feature-settings: "tnum"; letter-spacing: -.02em; }
+
+/* כותרת עם זוהר: מילוי מדורג מתכלת לבן, וזוהר רך קבוע מאחור.
+   הזוהר הוא שכבה נפרדת שמצוירת פעם אחת (מסנן צל על הטקסט עצמו נצבע מחדש כשמשהו זז מתחתיו) */
+.glow-title {
+  position: relative; isolation: isolate;
+  font: 700 clamp(40px, 7.2vw, 104px)/1 var(--head); letter-spacing: -.01em; margin: 0;
+  background: linear-gradient(180deg, #fff 30%, var(--ice) 75%, var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glow-title::before {
+  content: ""; position: absolute; inset: -30% -6%; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 55%, rgba(86, 250, 255, .16), transparent 70%);
+}
+.eyebrow { font: 600 14px/1 var(--body); letter-spacing: .18em; color: var(--teal); text-transform: uppercase; }
+
+/* כפתורים */
+.btn {
+  --h: 56px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: var(--h); padding: 0 30px; border-radius: 999px; font: 600 18px/1 var(--body);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease);
+  isolation: isolate; white-space: nowrap;
+}
+.btn-main { background: linear-gradient(100deg, var(--cyan), var(--ice)); color: #021018; box-shadow: var(--glow); }
+.btn-main:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 32px rgba(86, 250, 255, .55), 0 0 90px rgba(86, 250, 255, .2); }
+.btn-ghost { border: 1px solid var(--line); background: rgba(6, 10, 31, .55); }
+.btn-ghost:hover { transform: translateY(-2px); border-color: rgba(181, 252, 254, .45); background: rgba(181, 252, 254, .06); }
+.btn:active { transform: scale(.98); }
+
+/* כרטיס עם הילה שעוקבת אחרי העכבר ונטייה תלת-ממדית (motion.js כותב --mx, --my, --rx, --ry) */
+/* הנטייה נכתבת על הכרטיס רק בזמן שהעכבר מעליו (motion.js), כדי שכרטיסים במנוחה לא יהיו שכבה נפרדת */
+.card {
+  position: relative; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line);
+  overflow: hidden; transition: border-color .4s var(--ease);
+}
+/* ההילה: עיגול זוהר שמוזז אל מקום העכבר בהזזה בלבד */
+.card-glow {
+  position: absolute; top: -210px; left: -210px; width: 420px; height: 420px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(86, 250, 255, .18), transparent); opacity: 0; transition: opacity .4s var(--ease);
+}
+.card.is-hot .card-glow { opacity: 1; }
+.card.is-hot { border-color: rgba(181, 252, 254, .35); }
+/* אנימציות שרצות כל הזמן נעצרות כשהן מחוץ למסך (motion.js מוסיף off) */
+.off, .off * { animation-play-state: paused !important; }
+/* קישוטים שפועמים כל הזמן (data-deco) נעצרים בזמן גלילה וממשיכים כשהיא נגמרת */
+.is-scrolling [data-deco], .is-scrolling [data-deco] * { animation-play-state: paused !important; }
+/* בזמן גלילה העכבר לא "מרחף": כרטיסים שעוברים מתחת לעכבר שעומד במקום לא מפעילים אפקטים שמכבידים על הגלילה */
+/* רק עם עכבר: במסך מגע זה היה חוסם נגיעה מיד אחרי גלילה */
+@media (hover: hover) and (pointer: fine) { .is-scrolling main { pointer-events: none; } }
+.card.is-hot::after { opacity: 1; }
+
+/* אור רך שעוקב אחרי העכבר בכל הדף (motion.js יוצר אותו, רק במחשב עם עכבר).
+   שכבה אחת שזזה בהזזה בלבד, מעל התוכן ומתחת לסרגל ולתפריט; לא תופסת לחיצות */
+.yu-light {
+  position: fixed; top: 0; left: 0; z-index: 39; width: 640px; height: 640px; margin: -320px 0 0 -320px;
+  border-radius: 50%; pointer-events: none; will-change: transform;
+  background: radial-gradient(closest-side, rgba(86, 250, 255, .085), rgba(86, 250, 255, .03) 55%, transparent);
+  opacity: 0; transition: opacity .6s var(--ease);
+}
+.yu-light.on { opacity: 1; }
+/* ליד כפתור או קישור האור מתחזק: שכבה פנימית קטנה וחזקה יותר שנדלקת בשקיפות */
+.yu-light::after {
+  content: ""; position: absolute; inset: 22%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(181, 252, 254, .11), transparent);
+  opacity: 0; transition: opacity .45s var(--ease);
+}
+.yu-light.near::after { opacity: 1; }
+
+/* כפתור מגנטי: הכפתור נמשך קצת לכיוון העכבר (motion.js כותב translate, שנפרד מה-transform של הריחוף).
+   ::after מרחיב בשקט את האזור שמרגיש את העכבר, כדי שהמשיכה תתחיל רגע לפני שנוגעים */
+.btn::after, .rv-btn::after { content: ""; position: absolute; inset: -12px; border-radius: inherit; }
+.rv-btn { position: relative; }
+
+/* כניסה בגלילה: רק הזזה ושקיפות, פעם אחת */
+/* כלל אצבע: לתת reveal לקבוצה (עמודה, רשת), לא לכל פסקה. כל פריט שנכנס נצבע מחדש פעמיים, ופריטים רבים בבת אחת קוטעים את הגלילה */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .85s var(--ease), transform .85s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01s !important; animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+  .reveal { opacity: 1; transform: none; }
+  .card { transform: none !important; }
+}

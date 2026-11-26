@@ -1,0 +1,125 @@
+/* חלקים משותפים לכל הדפים: סרגל עליון, תפריט טלפון, פס יצירת קשר צדדי, תחתית.
+   כל התנועה כאן היא הזזה ושקיפות בלבד. */
+
+/* ===== סרגל עליון ===== */
+.yu-bar {
+  position: fixed; z-index: 50; inset: 12px 16px auto; height: 64px;
+  display: flex; align-items: center; gap: 18px; padding: 0 10px 0 18px;
+  border-radius: 999px; border: 1px solid transparent;
+  transition: transform .55s var(--ease), background-color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease);
+}
+/* אחרי שיורדים מהפתיח: רקע כהה כמעט אטום (בלי טשטוש — הוא נצבע מחדש בכל פריים של גלילה) */
+.yu-bar.solid { background: rgba(5, 8, 24, .88); border-color: var(--line); box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
+/* גוללים למטה — הסרגל מתחבא; גוללים למעלה — חוזר */
+.yu-bar.away { transform: translateY(calc(-100% - 24px)); }
+.yu-logo { display: flex; align-items: center; gap: 12px; flex: none; }
+.yu-logo img { width: 38px; height: auto; filter: drop-shadow(0 0 10px rgba(79, 179, 182, .45)); }
+.yu-logo b { font: 700 19px/1 var(--head); letter-spacing: .01em; }
+
+.yu-nav { display: flex; align-items: center; gap: 4px; margin-inline-start: 10px; }
+.yu-nav > a, .yu-more > button {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 13px;
+  font: 600 16px/1 var(--body); color: #cdd8ea; border-radius: 999px; transition: color .3s var(--ease), background-color .3s var(--ease);
+}
+.yu-nav > a:hover, .yu-more > button:hover, .yu-more.open > button { color: #fff; background: rgba(181, 252, 254, .07); }
+.yu-nav > a[aria-current="page"] { color: var(--ice); }
+.yu-nav > a[aria-current="page"]::after {
+  content: ""; position: absolute; inset: auto 13px 4px; height: 2px; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+}
+.yu-more { position: relative; }
+.yu-more svg { width: 12px; height: 12px; transition: transform .35s var(--ease); }
+.yu-more.open svg { transform: rotate(180deg); }
+.yu-more-list {
+  position: absolute; top: calc(100% + 10px); inset-inline-start: 0; min-width: 170px; padding: 8px;
+  display: grid; gap: 2px; border-radius: 18px; background: rgba(6, 10, 28, .96); border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+  opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top; pointer-events: none;
+  transition: opacity .25s var(--ease), transform .35s var(--ease);
+}
+.yu-more.open .yu-more-list { opacity: 1; transform: none; pointer-events: auto; }
+.yu-more-list a { padding: 11px 14px; border-radius: 12px; font-weight: 600; color: #d4deee; }
+.yu-more-list a:hover { background: rgba(181, 252, 254, .07); color: #fff; }
+
+.yu-tools { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.yu-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #d7e2f2;
+  transition: background-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.yu-icon:hover { background: rgba(181, 252, 254, .08); color: #fff; }
+.yu-icon svg { width: 21px; height: 21px; }
+.yu-lang { display: flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); font: 600 13px/1 var(--body); }
+.yu-lang a { padding: 7px 10px; border-radius: 999px; color: var(--muted); }
+.yu-lang a[aria-current] { background: rgba(181, 252, 254, .12); color: #fff; }
+.yu-bar .btn { --h: 44px; padding: 0 20px; font-size: 16px; }
+.yu-burger { display: none; }
+
+@media (max-width: 1180px) { .yu-logo b { display: none; } .yu-nav > a, .yu-more > button { padding: 0 10px; } }
+@media (max-width: 1020px) {
+  .yu-nav, .yu-lang, .yu-bar .btn { display: none; }
+  .yu-burger { display: grid; }
+  .yu-bar { height: 58px; inset: 10px 12px auto; padding: 0 6px 0 14px; }
+  .yu-logo b { display: block; font-size: 17px; }
+}
+
+/* כפתור ההמבורגר: שלושה קווים שהופכים ל-X */
+.yu-burger span { position: relative; width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: background-color .2s; }
+.yu-burger span::before, .yu-burger span::after {
+  content: ""; position: absolute; inset-inline: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease);
+}
+.yu-burger span::before { transform: translateY(-7px); }
+.yu-burger span::after { transform: translateY(7px); }
+.menu-open .yu-burger span { background: transparent; }
+.menu-open .yu-burger span::before { transform: rotate(45deg); }
+.menu-open .yu-burger span::after { transform: rotate(-45deg); }
+
+/* ===== תפריט טלפון: מסך מלא, קישורים נכנסים אחד אחרי השני ===== */
+.yu-menu {
+  position: fixed; inset: 0; z-index: 45; padding: 84px 24px max(22px, env(safe-area-inset-bottom)); display: flex; flex-direction: column;
+  background: radial-gradient(120% 70% at 50% 0%, #0b1a3a, var(--bg) 70%);
+  opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s .4s;
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.menu-open .yu-menu { opacity: 1; visibility: visible; transition: opacity .4s var(--ease); }
+.yu-menu nav { display: grid; gap: 4px; }
+.yu-menu nav a {
+  display: flex; align-items: center; justify-content: space-between; padding: 9px 4px; border-bottom: 1px solid rgba(181, 252, 254, .08);
+  font: 700 clamp(23px, 6.6vw, 30px)/1.1 var(--head);
+  opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease), transform .6s var(--ease);
+}
+.yu-menu nav a small { font: 400 15px/1 var(--num); color: var(--teal); }
+.yu-menu nav a[aria-current="page"] { color: var(--ice); }
+.menu-open .yu-menu nav a { opacity: 1; transform: none; transition-delay: calc(.05s * var(--i) + .08s); }
+.yu-menu-foot { margin-top: auto; padding-top: 20px; display: grid; gap: 14px; opacity: 0; transition: opacity .5s var(--ease) .1s; }
+.menu-open .yu-menu-foot { opacity: 1; transition-delay: .45s; }
+.yu-menu-foot .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.yu-menu-foot .btn { flex: 1 1 auto; }
+html.menu-open, html.menu-open body { overflow: hidden; }
+
+/* ===== פס יצירת קשר צדדי (במחשב) ===== */
+.yu-rail {
+  position: fixed; z-index: 40; inset-inline-end: 18px; top: 50%; transform: translateY(-50%);
+  display: grid; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(5, 8, 24, .7); border: 1px solid var(--line);
+  transition: opacity .4s var(--ease), transform .5s var(--ease);
+}
+.yu-rail a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #c8d4e6; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.yu-rail a:hover { background: rgba(181, 252, 254, .1); color: var(--ice); }
+.yu-rail svg { width: 19px; height: 19px; }
+@media (max-width: 1020px) { .yu-rail { display: none; } }
+
+/* סמלי יצירת קשר בתוך תפריט הטלפון */
+.yu-socials { display: flex; gap: 8px; flex-wrap: wrap; }
+.yu-socials a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); color: #d3deee; }
+.yu-socials svg { width: 21px; height: 21px; }
+
+/* ===== תחתית ===== */
+.yu-foot { border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(10, 23, 53, .35), transparent); padding: 44px 0 26px; }
+.foot-grid { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-inline-start: 14px; }
+.foot-nav a { color: #c5d1e4; font-weight: 600; transition: color .3s var(--ease); }
+.foot-nav a:hover { color: var(--ice); }
+.foot-wa { margin-inline-start: auto; --h: 46px; padding: 0 22px; font-size: 16px; }
+.foot-base { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(181, 252, 254, .08); font-size: 14px; color: var(--muted); }
+.foot-base a:hover { color: var(--ice); }
+@media (max-width: 700px) { .foot-nav { margin: 0; } .foot-wa { margin: 0; width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) { .yu-bar.away { transform: none; } }
