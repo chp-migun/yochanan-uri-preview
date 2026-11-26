@@ -114,6 +114,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn::after, .rv-btn::after { content: ""; position: absolute; inset: -12px; border-radius: inherit; }
 .rv-btn { position: relative; }
 
+/* הלוגו (ה-Y) כסמל שאפשר לשים בכל מקום: צורת הלוגו (logo.svg) "גוזרת" מילוי מדורג, כך שהוא חד בכל גודל ובכל צבע.
+   הגובה לפי גודל הגופן (1em), אלא אם קובעים אחרת. */
+.yu-y {
+  display: inline-block; flex: none; height: 1em; aspect-ratio: 1000 / 941; vertical-align: -.12em;
+  background: linear-gradient(160deg, var(--ice), var(--cyan) 45%, #7a5cff);
+  -webkit-mask: url("../img/logo.svg") center / contain no-repeat; mask: url("../img/logo.svg") center / contain no-repeat;
+}
+/* מפריד בין פרקים: שני קווים דקים שנמתחים מהמרכז, ו-Y קטן שזוהר ביניהם (נדלק פעם אחת כשמגיע למסך) */
+.yu-div { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 6px 16px; position: relative; }
+.yu-div::before, .yu-div::after {
+  content: ""; height: 1px; width: min(26vw, 240px);
+  background: linear-gradient(90deg, transparent, rgba(86, 250, 255, .55));
+  transform-origin: right; transform: scaleX(0); transition: transform 1.1s var(--ease) .15s;
+}
+.yu-div::after { transform-origin: left; background: linear-gradient(270deg, transparent, rgba(86, 250, 255, .55)); }
+.yu-div .yu-y { font-size: 30px; opacity: 0; transform: translateY(8px) scale(.8); transition: opacity .8s var(--ease), transform .9s var(--ease); }
+.yu-div-glow { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(86, 250, 255, .22), transparent); opacity: 0; transition: opacity 1.2s var(--ease) .3s; }
+.yu-div.in::before, .yu-div.in::after { transform: scaleX(1); }
+.yu-div.in .yu-y { opacity: 1; transform: none; }
+.yu-div.in .yu-div-glow { opacity: 1; }
+
 /* כניסה בגלילה: רק הזזה ושקיפות, פעם אחת */
 /* כלל אצבע: לתת reveal לקבוצה (עמודה, רשת), לא לכל פסקה. כל פריט שנכנס נצבע מחדש פעמיים, ופריטים רבים בבת אחת קוטעים את הגלילה */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .85s var(--ease), transform .85s var(--ease); transition-delay: var(--d, 0s); }

@@ -1,32 +1,14 @@
 /* דף הבית — הפתיח.
-   1. הסרטון נטען רק אחרי שהדף כבר מוצג (עד אז רואים את תמונת הפתיחה), ומתנגן רק כשהפתיח על המסך.
-      מי שביקש פחות תנועה או חיסכון בנתונים — רואה רק את התמונה.
-   2. בגלילה: הרקע שוקע לאט והטקסט עולה ונעלם. במחשב: הרקע זז קלות נגד העכבר.
-      שתי התנועות נכתבות יחד, כהזזה אחת לכל שכבה, בתוך הלולאה האחת (YU_FRAME). */
+   1. הרקע הוא ציור חי של קווי גל (waves.js) — חד בכל מסך, במקום הסרטון שהיה מרוח.
+   2. בגלילה: צוללים לתוך הגל והטקסט עולה ונעלם. במחשב: הרקע זז קלות נגד העכבר והקווים נדחפים סביבו.
+      כל התנועות נכתבות יחד בתוך הלולאה האחת (YU_FRAME). */
 (() => {
   const hero = document.querySelector(".hero");
   if (!hero) return;
-  const stage = hero.querySelector(".hero-stage"), inner = hero.querySelector(".hero-in"), video = hero.querySelector(".hero-video");
+  const stage = hero.querySelector(".hero-stage");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lite = still || (navigator.connection && navigator.connection.saveData);
-
-  /* 1. הסרטון */
-  let visible = true, loaded = false;
-  const tryPlay = () => { if (loaded && visible) { const p = video.play(); if (p) p.catch(() => {}); } };
-  const load = () => {
-    if (loaded || lite) return;
-    loaded = true; video.src = video.dataset.src; video.preload = "auto";
-    video.addEventListener("canplay", tryPlay, { once: true });
-  };
-  if (!lite) {
-    const later = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2500 }) : setTimeout(load, 800));
-    if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
-  }
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (!loaded) return;
-    if (visible) tryPlay(); else video.pause();
-  }).observe(hero);
+  /* המצב שהציור קורא (waves.js נטען אחרי הקובץ הזה ויוצר אותו; עד אז — אובייקט ריק) */
+  const waves = () => (window.YU_WAVES ? window.YU_WAVES.state : {});
 
   /* 2. תנועה */
   if (still) return;
@@ -52,7 +34,8 @@
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const easeIn = (v) => v * v * v, easeOut = (v) => 1 - Math.pow(1 - v, 3);
   let tx = 0, ty = 0, mx = 0, my = 0, lx = innerWidth / 2, ly = innerHeight / 2, ptx = lx, pty = ly, rest = false, lastP = -1;
-  const sceneVisible = (v) => { if (v !== visible) { visible = v; if (loaded) { if (v) tryPlay(); else video.pause(); } } };
+  /* כשהסצנה מכוסה לגמרי (סוף הפרק) — הציור נח */
+  const sceneVisible = (v) => { waves().hidden = !v; };
   const job = YU_FRAME.add({
     live: false,
     read() { const r = hero.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, h: r.height, vh: innerHeight, vw: innerWidth }; },
@@ -63,9 +46,11 @@
       mx += (tx - mx) * .08; my += (ty - my) * .08;
       lx += (ptx - lx) * .12; ly += (pty - ly) * .12;
       const p = clamp(-t / Math.max(1, h - vh));
-      /* הגל: צלילה + נטייה לפי העכבר */
-      const s = easeIn(seg(p, 0, .85));
-      stage.style.transform = `perspective(1200px) translate3d(${(mx * -16).toFixed(2)}px, ${(my * -10).toFixed(2)}px, 0) rotateX(${(my * -6).toFixed(2)}deg) rotateY(${(mx * 8).toFixed(2)}deg) scale(${(1 + s * 1.9).toFixed(4)})`;
+      /* הגל: הצלילה מצוירת בתוך הציור עצמו (כך הקווים נשארים חדים), והשכבה רק זזה קלות נגד העכבר — בפיקסלים שלמים, בלי טשטוש */
+      const s = easeIn(seg(p, 0, .85)), wv = waves();
+      wv.zoom = 1 + s * 1.9;
+      wv.px = lx; wv.py = ly; wv.hot = light.classList.contains("on") ? 1 - seg(p, 0, .4) : 0;
+      stage.style.transform = `translate3d(${Math.round(mx * -16)}px, ${Math.round(my * -10)}px, 0)`;
       /* האור */
       light.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
       if (p !== lastP) {

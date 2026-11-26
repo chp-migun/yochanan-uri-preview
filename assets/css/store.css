@@ -111,6 +111,8 @@
   transform: translateX(-104%); transition: transform .55s var(--ease);
 }
 .p-panel.open .pp-in { transform: none; }
+/* Y קטן בכפתור הרכישה, בצבע הטקסט של הכפתור */
+.pp-buy .yu-y { font-size: 20px; background: #021018; }
 .pp-close { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 3; background: rgba(5, 8, 24, .7); border: 1px solid var(--line); }
 .pp-visual .p-photo { aspect-ratio: 16 / 10; }
 .pp-body { padding: 24px 28px 36px; display: flex; flex-direction: column; gap: 10px; }

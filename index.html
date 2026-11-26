@@ -8,21 +8,23 @@
 <meta name="description" content="הגעתם לעולם המקצבים של יוחנן אורי. ממשק חדשני לרכישה אונליין של מקצבים וסאונדים בליגה אחרת.">
 <meta name="theme-color" content="#02030d">
 <link rel="icon" href="https://yochananuri.com/wp-content/uploads/cropped-AppIcon-512@2x.png">
-<link rel="preload" as="image" href="assets/img/hero-poster.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;700&family=Assistant:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=1126h">
-<link rel="stylesheet" href="assets/css/site.css?v=1126c">
-<link rel="stylesheet" href="assets/css/home.css?v=1126s">
+<link rel="stylesheet" href="assets/css/base.css?v=1126i">
+<link rel="stylesheet" href="assets/css/site.css?v=1126d">
+<link rel="stylesheet" href="assets/css/home.css?v=1126v">
 </head>
 <body>
+<!-- מסך כניסה קצר: ה-Y נבנה מקווים ואז צוללים לתוכו (פעם אחת בכל ביקור; העיצוב ב-home.css) -->
+<script>try{if(sessionStorage.getItem("yuIntro"))document.documentElement.classList.add("no-intro");else sessionStorage.setItem("yuIntro","1")}catch(e){document.documentElement.classList.add("no-intro")}setTimeout(function(){var i=document.querySelector(".yu-intro");if(i)i.remove()},1900)</script>
+<div class="yu-intro" aria-hidden="true"><svg viewBox="0 0 1000 941"><defs><clipPath id="yi-clip"><path d="M999.5 3.8L968.8 15.5L966.5 16.1L958.9 19.4L956.6 19.9L952.8 21.7L946.6 23.6L942.9 25.5L936.7 27.4L933.0 29.3L926.8 31.1L923.0 33.0L913.1 36.3L909.3 38.2L903.2 40.1L899.4 42.0L893.3 43.9L889.5 45.7L883.4 47.7L879.6 49.6L873.5 51.5L869.7 53.4L863.6 55.2L833.8 67.0L827.7 68.9L823.9 70.8L817.8 72.6L797.9 80.7L791.8 82.6L749.8 99.1L743.6 101.0L727.6 107.6L709.2 114.2L699.7 118.5L691.2 125.5L572.7 251.1L556.7 267.1L547.2 275.6L402.7 123.2L396.1 118.5L386.7 113.8L382.0 112.4L362.6 104.3L360.2 103.8L338.1 94.9L335.7 94.4L306.9 83.1L275.7 71.7L272.0 69.8L265.8 67.9L262.0 66.1L255.9 64.2L252.1 62.3L232.3 55.2L228.5 53.4L222.4 51.5L218.6 49.6L212.5 47.7L208.7 45.7L202.5 43.9L198.8 42.0L192.6 40.1L188.9 38.2L182.7 36.3L178.9 34.4L172.8 32.6L169.0 30.7L162.9 28.8L159.1 26.9L153.0 25.0L149.2 23.1L143.1 21.3L139.3 19.4L133.1 17.5L129.4 15.5L119.5 12.2L96.8 3.3L394.7 293.5L414.1 312.9L419.7 320.4L422.6 326.1L424.5 331.8L425.9 339.3L462.2 484.1L462.2 486.0L470.3 516.7L470.3 518.7L478.3 549.4L478.3 551.2L485.8 579.9L485.8 581.9L492.4 606.9L492.4 608.7L526.4 745.2L526.4 747.1L531.6 767.3L534.5 782.0L535.9 786.2L535.9 788.1L536.8 790.4L536.8 792.3L537.8 794.7L537.8 796.6L538.7 798.9L538.7 800.9L539.7 803.2L539.7 805.1L540.6 807.5L540.6 809.4L542.0 813.6L542.0 815.5L543.4 819.7L543.4 821.6L547.2 837.2L550.5 826.3L553.8 813.1L553.8 811.2L560.0 788.1L560.0 786.2L566.6 761.2L566.6 759.3L573.2 734.3L573.2 732.4L579.3 709.3L579.3 707.4L585.5 684.3L585.5 682.4L591.6 659.3L591.6 657.4L620.9 539.9L620.9 538.0L626.1 518.7L626.1 516.7L631.3 497.4L631.3 495.5L636.4 476.1L636.4 474.3L641.6 455.0L641.6 453.0L646.4 435.6L646.4 433.7L651.1 416.2L651.1 414.3L655.8 396.9L655.8 395.0L660.5 377.5L660.5 375.6L664.8 360.0L664.8 358.1L669.0 341.2L672.3 331.8L676.1 323.7L681.8 314.8L691.2 303.5L740.8 253.9ZM0.0 0.0L365.0 360.0L369.7 366.2L372.0 371.4L378.7 397.9L378.7 399.7L412.2 533.3L412.2 535.1L428.2 598.4L428.2 600.3L435.3 627.2L435.3 629.1L442.4 656.0L442.4 657.9L449.0 682.9L449.0 684.8L456.1 711.7L456.1 713.6L462.7 738.6L462.7 740.5L469.3 765.4L469.3 767.3L476.4 794.2L476.4 796.1L481.1 815.0L482.1 816.9L483.9 825.8L484.9 827.7L486.3 834.9L487.3 836.7L488.7 843.8L489.6 845.7L491.0 852.7L492.0 854.6L493.4 861.7L494.3 863.6L495.8 870.7L496.7 872.6L498.1 879.6L499.1 881.5L500.5 888.6L501.4 890.5L503.3 899.5L504.2 901.4L514.2 940.5L514.2 938.6L517.0 931.6L523.6 905.1L523.6 903.3L530.2 878.2L530.2 875.9L498.1 747.1L498.1 745.2L491.0 718.3L491.0 716.4L484.4 691.4L484.4 689.5L477.8 664.4L477.8 662.6L470.7 635.6L470.7 633.8L463.6 606.9L463.6 605.0L456.6 578.1L456.6 576.2L449.0 547.4L449.0 545.5L441.0 514.8L441.0 512.9L432.0 478.5L432.0 476.6L399.9 348.7L397.5 345.4L70.8 26.9Z"/></clipPath><pattern id="yi-pat" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><rect width="14" height="3" fill="#56faff"/></pattern><linearGradient id="yi-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5fcfe"/><stop offset=".55" stop-color="#56faff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs><g clip-path="url(#yi-clip)"><g class="yi-lines"><rect x="-100" y="-100" width="1200" height="1141" fill="url(#yi-pat)" opacity=".85"/><rect x="-100" y="-100" width="1200" height="1141" fill="url(#yi-g)" opacity=".35"/></g></g><path class="yi-edge" pathLength="1" d="M999.5 3.8L968.8 15.5L966.5 16.1L958.9 19.4L956.6 19.9L952.8 21.7L946.6 23.6L942.9 25.5L936.7 27.4L933.0 29.3L926.8 31.1L923.0 33.0L913.1 36.3L909.3 38.2L903.2 40.1L899.4 42.0L893.3 43.9L889.5 45.7L883.4 47.7L879.6 49.6L873.5 51.5L869.7 53.4L863.6 55.2L833.8 67.0L827.7 68.9L823.9 70.8L817.8 72.6L797.9 80.7L791.8 82.6L749.8 99.1L743.6 101.0L727.6 107.6L709.2 114.2L699.7 118.5L691.2 125.5L572.7 251.1L556.7 267.1L547.2 275.6L402.7 123.2L396.1 118.5L386.7 113.8L382.0 112.4L362.6 104.3L360.2 103.8L338.1 94.9L335.7 94.4L306.9 83.1L275.7 71.7L272.0 69.8L265.8 67.9L262.0 66.1L255.9 64.2L252.1 62.3L232.3 55.2L228.5 53.4L222.4 51.5L218.6 49.6L212.5 47.7L208.7 45.7L202.5 43.9L198.8 42.0L192.6 40.1L188.9 38.2L182.7 36.3L178.9 34.4L172.8 32.6L169.0 30.7L162.9 28.8L159.1 26.9L153.0 25.0L149.2 23.1L143.1 21.3L139.3 19.4L133.1 17.5L129.4 15.5L119.5 12.2L96.8 3.3L394.7 293.5L414.1 312.9L419.7 320.4L422.6 326.1L424.5 331.8L425.9 339.3L462.2 484.1L462.2 486.0L470.3 516.7L470.3 518.7L478.3 549.4L478.3 551.2L485.8 579.9L485.8 581.9L492.4 606.9L492.4 608.7L526.4 745.2L526.4 747.1L531.6 767.3L534.5 782.0L535.9 786.2L535.9 788.1L536.8 790.4L536.8 792.3L537.8 794.7L537.8 796.6L538.7 798.9L538.7 800.9L539.7 803.2L539.7 805.1L540.6 807.5L540.6 809.4L542.0 813.6L542.0 815.5L543.4 819.7L543.4 821.6L547.2 837.2L550.5 826.3L553.8 813.1L553.8 811.2L560.0 788.1L560.0 786.2L566.6 761.2L566.6 759.3L573.2 734.3L573.2 732.4L579.3 709.3L579.3 707.4L585.5 684.3L585.5 682.4L591.6 659.3L591.6 657.4L620.9 539.9L620.9 538.0L626.1 518.7L626.1 516.7L631.3 497.4L631.3 495.5L636.4 476.1L636.4 474.3L641.6 455.0L641.6 453.0L646.4 435.6L646.4 433.7L651.1 416.2L651.1 414.3L655.8 396.9L655.8 395.0L660.5 377.5L660.5 375.6L664.8 360.0L664.8 358.1L669.0 341.2L672.3 331.8L676.1 323.7L681.8 314.8L691.2 303.5L740.8 253.9ZM0.0 0.0L365.0 360.0L369.7 366.2L372.0 371.4L378.7 397.9L378.7 399.7L412.2 533.3L412.2 535.1L428.2 598.4L428.2 600.3L435.3 627.2L435.3 629.1L442.4 656.0L442.4 657.9L449.0 682.9L449.0 684.8L456.1 711.7L456.1 713.6L462.7 738.6L462.7 740.5L469.3 765.4L469.3 767.3L476.4 794.2L476.4 796.1L481.1 815.0L482.1 816.9L483.9 825.8L484.9 827.7L486.3 834.9L487.3 836.7L488.7 843.8L489.6 845.7L491.0 852.7L492.0 854.6L493.4 861.7L494.3 863.6L495.8 870.7L496.7 872.6L498.1 879.6L499.1 881.5L500.5 888.6L501.4 890.5L503.3 899.5L504.2 901.4L514.2 940.5L514.2 938.6L517.0 931.6L523.6 905.1L523.6 903.3L530.2 878.2L530.2 875.9L498.1 747.1L498.1 745.2L491.0 718.3L491.0 716.4L484.4 691.4L484.4 689.5L477.8 664.4L477.8 662.6L470.7 635.6L470.7 633.8L463.6 606.9L463.6 605.0L456.6 578.1L456.6 576.2L449.0 547.4L449.0 545.5L441.0 514.8L441.0 512.9L432.0 478.5L432.0 476.6L399.9 348.7L397.5 345.4L70.8 26.9Z"/></svg></div>
 <a class="skip" href="#main">דילוג לתוכן</a>
 
 <!-- ===== סרגל עליון (זהה בכל הדפים) ===== -->
 <header class="yu-bar">
   <a class="yu-logo" href="./" aria-label="יוחנן אורי — לדף הבית">
-    <img src="https://yochananuri.com/wp-content/uploads/%D7%9C%D7%95%D7%92%D7%95-.png" alt="" width="38" height="36"><b>יוחנן אורי</b>
+    <img src="assets/img/logo.svg" alt="" width="38" height="36"><b>יוחנן אורי</b>
   </a>
   <nav class="yu-nav" aria-label="תפריט ראשי">
     <a href="./" aria-current="page">ראשי</a>
@@ -90,8 +92,8 @@
   <section class="hero" data-pause aria-labelledby="hero-title">
     <div class="hero-pin">
       <div class="hero-stage" aria-hidden="true">
-        <video class="hero-video" muted loop playsinline preload="none" poster="assets/img/hero-poster.webp" width="1358" height="1080"
-          data-src="https://yochananuri.com/wp-content/uploads/1080_1358-1.mp4"></video>
+        <!-- קווי הגל מצוירים בזמן אמת (waves.js), חדים בכל מסך. במקום הסרטון 1080_1358-1.mp4, שהקווים בו היו מרוחים -->
+        <canvas class="hero-waves"></canvas>
       </div>
       <div class="hero-light" aria-hidden="true"></div>
       <div class="hero-in wrap">
@@ -209,6 +211,7 @@
        התמונה: .letter-tilt נוטה עם העכבר, והתמונה שבתוכה מתקרבת — כל אחד בשכבה משלו. -->
   <section class="letter" aria-labelledby="letter-title">
     <div class="letter-pin">
+      <span class="letter-wm" aria-hidden="true"></span>
       <div class="wrap letter-grid">
         <figure class="letter-photo reveal">
           <div class="letter-tilt">
@@ -247,6 +250,7 @@
   <section class="stats" aria-labelledby="stats-title">
     <div class="stats-pin">
       <div class="stats-ghosts" aria-hidden="true">
+        <span class="ghost ghost-y" data-depth="1"></span>
         <span class="ghost num" data-depth="1">450</span>
         <span class="ghost num" data-depth="2">300</span>
         <span class="ghost num" data-depth="3">10</span>
@@ -264,6 +268,8 @@
   </section>
 
   <!-- ===== עולם התוכן + אורגן חדש ===== -->
+  <div class="yu-div reveal" aria-hidden="true"><span class="yu-div-glow"></span><span class="yu-y"></span></div>
+
   <section class="duo" aria-label="עולם התוכן וציוד">
     <div class="wrap duo-grid">
       <a class="card duo-card duo-blog reveal" href="https://yochananuri.com/blog/">
@@ -417,6 +423,8 @@
   </section>
 
   <!-- ===== ניוזלטר ===== -->
+  <div class="yu-div reveal" aria-hidden="true"><span class="yu-div-glow"></span><span class="yu-y"></span></div>
+
   <section class="news" aria-labelledby="news-title">
     <div class="wrap">
       <div class="card news-box">
@@ -452,6 +460,8 @@
   </section>
 
   <!-- ===== יצירת קשר ===== -->
+  <div class="yu-div reveal" aria-hidden="true"><span class="yu-div-glow"></span><span class="yu-y"></span></div>
+
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
       <div class="contact-side reveal">
@@ -483,7 +493,7 @@
 <!-- ===== תחתית (זהה בכל הדפים) ===== -->
 <footer class="yu-foot">
   <div class="wrap foot-grid">
-    <a class="yu-logo" href="./" aria-label="יוחנן אורי — לדף הבית"><img src="https://yochananuri.com/wp-content/uploads/%D7%9C%D7%95%D7%92%D7%95-.png" alt="" width="38" height="36" loading="lazy"><b>יוחנן אורי</b></a>
+    <a class="yu-logo" href="./" aria-label="יוחנן אורי — לדף הבית"><img src="assets/img/logo.svg" alt="" width="38" height="36" loading="lazy"><b>יוחנן אורי</b></a>
     <nav class="foot-nav" aria-label="קישורים">
       <a href="https://yochananuri.com/all-rhythms/">ביטים</a><a href="store/">חנות</a><a href="https://yochananuri.com/%D7%90%D7%95%D7%93%D7%95%D7%AA/">אודות</a><a href="https://yochananuri.com/%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99%D7%9D/">אירועים</a><a href="https://yochananuri.com/my-projects/">פרויקטים</a><a href="https://yochananuri.com/blog/">עולם התוכן</a><a href="https://yochananuri.com/contact/">צור קשר</a>
     </nav>
@@ -495,7 +505,9 @@
 <script src="assets/js/frame.js?v=1126d"></script>
 <script src="assets/js/motion.js?v=1126d"></script>
 <script src="assets/js/header.js?v=1126a"></script>
-<script src="assets/js/home.js?v=1126c"></script>
+<script src="assets/js/home.js?v=1126d"></script>
+<script src="assets/js/logo-shape.js?v=1126a"></script>
+<script src="assets/js/waves.js?v=1126d"></script>
 <script src="assets/js/story.js?v=1126h"></script>
 <script src="assets/js/reviews.js?v=1126a"></script>
 <script src="assets/js/forms.js?v=1126a"></script>

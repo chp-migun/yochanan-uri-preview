@@ -112,7 +112,14 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .yu-socials svg { width: 21px; height: 21px; }
 
 /* ===== תחתית ===== */
-.yu-foot { border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(10, 23, 53, .35), transparent); padding: 44px 0 26px; }
+.yu-foot { border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(10, 23, 53, .35), transparent); padding: 44px 0 26px;
+  position: relative; overflow: hidden; isolation: isolate; }
+/* Y גדול וחצוי ברקע התחתית: רק קו המתאר, שקוף מאוד, יוצא מהפינה */
+.yu-foot::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: clamp(260px, 34vw, 480px); aspect-ratio: 1000 / 941; inset-inline-end: -4%; top: -18%;
+  background: url("../img/logo-line.svg") center / contain no-repeat; opacity: .22;
+}
 .foot-grid { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-inline-start: 14px; }
 .foot-nav a { color: #c5d1e4; font-weight: 600; transition: color .3s var(--ease); }
