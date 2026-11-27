@@ -42,6 +42,8 @@
     try {
       const s = await request(URLS.state);
       if (!Array.isArray(s.cart)) throw new Error("state");
+      /* באותה תשובה מגיעה גם רשימת המועדפים — המועדפים (fav.js) מקבלים אותה מכאן, בלי לשאול את האתר פעמיים */
+      document.dispatchEvent(new CustomEvent("yu:state", { detail: s }));
       keys = s.cartKeys || keys;
       if (busy.size) return;                          /* הוספה/הסרה אחרת עוד בדרך — לא דורסים את מה שכבר מוצג */
       ids = s.cart.map(String); count = Number.isInteger(s.count) ? s.count : ids.length; keys = s.cartKeys || {};

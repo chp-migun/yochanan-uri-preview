@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../assets/css/base.css?v=1127a">
 <link rel="stylesheet" href="../assets/css/site.css?v=1126d">
 <link rel="stylesheet" href="../assets/css/home.css?v=1126v">
-<link rel="stylesheet" href="../assets/css/beats.css?v=1127l">
+<link rel="stylesheet" href="../assets/css/beats.css?v=1127m">
 </head>
 <body class="page-beats">
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -229,6 +229,8 @@
               <option value="bpm-down">קצב: מהמהיר לאיטי</option>
               <option value="name">שם (A–Z)</option>
             </select></label>
+          <!-- המועדפים (fav.js): לחיצה מציגה רק את המקצבים השמורים; המספר מתעדכן עם כל לב -->
+          <button type="button" class="b-favs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>המועדפים שלי <span class="num">0</span></button>
           <span class="b-count" role="status" aria-live="polite"></span>
         </div>
         <div class="b-chips" aria-label="סינון לפי ז'אנר"><span class="b-chips-label">ז'אנר</span><div class="b-chips-row" id="b-genres"></div></div>
@@ -304,6 +306,8 @@
     <span class="bp-time num" dir="ltr"><span class="bp-cur">0:00</span> / <span class="bp-dur">0:00</span></span>
     <span class="eq bp-eq" data-deco aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     <!-- אבן 4: הוספה לסל בלי לעזוב את הדף (cart.js). כשהמקצב כבר בסל — "בסל", ולחיצה פותחת את הסל -->
+    <!-- המועדפים (fav.js): לב למקצב שמתנגן עכשיו -->
+    <button type="button" class="bp-btn bp-fav" data-fav="" aria-pressed="false" aria-label="שמירה במועדפים"><svg class="i-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></button>
     <button type="button" class="btn btn-main bp-buy" data-add=""><svg class="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><svg class="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="lbl">הוספה לסל</span></button>
     <button type="button" class="bp-btn bp-close" aria-label="סגירת הנגן"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
   </div>
@@ -316,8 +320,9 @@
 <script src="../assets/js/forms.js?v=1126a"></script>
 <script src="../assets/js/logo-shape.js?v=1126a"></script>
 <script src="../assets/js/waves.js?v=1126d"></script>
-<script src="../assets/js/cart.js?v=1127b"></script>
-<script src="../assets/js/beats.js?v=1127k"></script>
+<script src="../assets/js/cart.js?v=1127c"></script>
+<script src="../assets/js/fav.js?v=1127a"></script>
+<script src="../assets/js/beats.js?v=1127l"></script>
 <script src="../assets/js/sim.js?v=1127f"></script>
 </body>
 </html>

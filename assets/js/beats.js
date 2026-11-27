@@ -36,7 +36,10 @@
     const BATCH = 24;
     const q = document.getElementById("b-q"), sort = document.getElementById("b-sort");
     const countEl = document.querySelector(".b-count"), empty = document.querySelector(".b-empty"), more = document.querySelector(".b-more");
-    const pick = { g: new Set(), f: new Set() };
+    const emptyText = empty.querySelector("p"), favBtn = document.querySelector(".b-favs"), favNum = favBtn && favBtn.querySelector(".num");
+    /* "המועדפים שלי": מסנן את הרשימה למקצבים השמורים בלבד */
+    const setFav = (on) => { pick.fav = on; if (favBtn) favBtn.setAttribute("aria-pressed", String(on)); };
+    const pick = { g: new Set(), f: new Set(), fav: false };      /* fav — רק המועדפים */
     let list = ALL, shown = 0;
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const nis = (n) => (Math.round(n * 100) / 100).toLocaleString("en-US") + " ₪";
@@ -46,6 +49,7 @@
       dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg>',
       /* סמל העגלה; כשהמקצב כבר בסל, CSS מחליף אותו בסימן ✓ */
       cart: '<svg class="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><svg class="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+      heart: (window.YU_FAV && YU_FAV.HEART) || "",               /* הלב של המועדפים (fav.js) */
     };
     /* הסל (cart.js) צריך לדעת שם ומחיר של כל מקצב */
     if (window.YU_CART) YU_CART.known(ALL);
@@ -74,6 +78,7 @@
           <div><dt>מחיר</dt><dd><b class="num">${nis(x.p)}</b><small>לפני מע"מ · <span class="num">${nis(x.t)}</span> כולל</small></dd></div>
         </dl>
         <div class="b-beat-foot">
+          <button type="button" class="b-fav" data-fav="${x.i}" data-name="${esc(x.n)}" aria-pressed="false" aria-label="שמירה במועדפים: ${esc(x.n)}">${I.heart}</button>
           <a class="b-dl" href="${esc(x.a)}" download target="_blank" rel="noopener" aria-label="הורדת קובץ ההאזנה של ${esc(x.n)}">${I.dl}</a>
           <button type="button" class="btn btn-main b-buy" data-add="${x.i}" data-url="${esc(x.u)}">${I.cart}<span class="lbl">הוספה לסל</span></button>
         </div>
@@ -87,6 +92,7 @@
       tmp.innerHTML = list.slice(shown, shown + BATCH).map((x, i) => card(x, i)).join("");
       if (window.YU_MOTION) YU_MOTION.init(tmp);
       if (window.YU_CART) YU_CART.mark(tmp);                  /* מקצבים שכבר בסל — "בסל" */
+      if (window.YU_FAV) YU_FAV.mark(tmp);                    /* ומקצבים שמורים — לב מלא */
       tmp.querySelectorAll(".b-beat").forEach((el) => { if (anim) el.classList.add("b-anim"); if (+el.dataset.i === nowId) mark(el, true); });
       box.append(...tmp.children);
       shown += BATCH;
@@ -108,7 +114,8 @@
       const s = q.value.trim().toLowerCase();
       list = ALL.filter((x) => (!s || x.low.includes(s))
         && (!pick.g.size || x.g.some((g) => pick.g.has(g)))
-        && (!pick.f.size || pick.f.has(x.f)));
+        && (!pick.f.size || pick.f.has(x.f))
+        && (!pick.fav || (window.YU_FAV && YU_FAV.has(x.i))));
       const o = sort.value;
       if (o === "bpm-up") list = [...list].sort((a, b) => (a.b || 999) - (b.b || 999) || a.k - b.k);
       else if (o === "bpm-down") list = [...list].sort((a, b) => (b.b || 0) - (a.b || 0) || a.k - b.k);
@@ -116,6 +123,10 @@
       box.textContent = ""; shown = 0;
       countEl.textContent = list.length === ALL.length ? `${ALL.length} מקצבים` : `${list.length} מתוך ${ALL.length}`;
       empty.hidden = list.length > 0;
+      /* כשמציגים רק מועדפים ועוד אין כאלה — הסבר איך שומרים, במקום "לא נמצאו" */
+      emptyText.textContent = pick.fav && !(window.YU_FAV && YU_FAV.count) && !s && !pick.g.size && !pick.f.size
+        ? "עוד לא שמרת מקצבים. לחיצה על הלב בכרטיס של מקצב שומרת אותו כאן."
+        : "לא נמצאו מקצבים שמתאימים לסינון.";
       renderMore(true);
       fill(++fillToken);
       /* אם כבר גללנו לתוך הרשימה (הסרגל צמוד למעלה) — מחזירים את תחילת התוצאות אל מתחת לסרגל, במקום שהדף "יקפוץ" */
@@ -138,20 +149,32 @@
       apply();
     });
     document.querySelector(".b-clear").addEventListener("click", () => {
-      pick.g.clear(); pick.f.clear(); q.value = ""; sort.value = "";
+      pick.g.clear(); pick.f.clear(); q.value = ""; sort.value = ""; setFav(false);
       document.querySelectorAll(".b-chip[aria-pressed=true]").forEach((c) => c.setAttribute("aria-pressed", "false"));
       apply();
     });
+    /* המועדפים: הכפתור בשורת הסינון, והמספר עליו מתעדכן עם כל לב */
+    if (favBtn) favBtn.addEventListener("click", () => { setFav(!pick.fav); apply(); });
+    const favCount = () => { if (favNum) favNum.textContent = window.YU_FAV ? YU_FAV.count : 0; };
+    if (window.YU_FAV) YU_FAV.onChange(favCount);
+    favCount();
     /* אבן 5 — הסימולטור (sim.js) צריך את רשימת התיקיות, ולחיצה על תיקייה במסך מסננת את הרשימה לפיה ויורדת אליה */
     window.YU_BEATS = {
       folders: [...new Set(ALL.map((x) => x.f).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", { numeric: true })),
       showFolder(f) {
-        pick.g.clear(); pick.f.clear(); pick.f.add(f); q.value = "";
+        pick.g.clear(); pick.f.clear(); pick.f.add(f); q.value = ""; setFav(false);
         let chip = null;
         document.querySelectorAll(".b-chip").forEach((c) => { const on = c.dataset.key === "f" && c.dataset.v === f; c.setAttribute("aria-pressed", on); if (on) chip = c; });
         apply();
         /* בטלפון שורת התיקיות נגללת הצידה — מביאים לעין את התיקייה שנבחרה */
         if (chip) { const row = chip.parentElement; row.scrollLeft += chip.getBoundingClientRect().left + chip.offsetWidth / 2 - (row.getBoundingClientRect().left + row.clientWidth / 2); }
+        document.getElementById("rhythms").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+      },
+      /* הלב בסרגל העליון (fav.js): רק המועדפים, בלי שאר הסינונים, ויורדים לרשימה */
+      showFavs() {
+        pick.g.clear(); pick.f.clear(); q.value = ""; setFav(true);
+        document.querySelectorAll(".b-chip[aria-pressed=true]").forEach((c) => c.setAttribute("aria-pressed", "false"));
+        apply();
         document.getElementById("rhythms").scrollIntoView({ behavior: still ? "auto" : "smooth" });
       },
     };
@@ -208,6 +231,7 @@
       $p(".bp-sub bdi").textContent = [x.f, x.g.join(" · "), x.b ? x.b + " BPM" : ""].filter(Boolean).join(" · ");
       const buy = $p(".bp-buy"); buy.dataset.add = x.i; buy.dataset.url = x.u;
       if (window.YU_CART) YU_CART.mark(P);
+      const fav = $p(".bp-fav"); if (fav) { fav.dataset.fav = x.i; fav.dataset.name = x.n; if (window.YU_FAV) YU_FAV.mark(P); }
       showBar();
       audio.play().catch(() => { sync(); });
       sync();
