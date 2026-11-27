@@ -16,13 +16,26 @@
     if ([...jobs].some((j) => j.live)) raf = requestAnimationFrame(flush);
   }
   const req = (force) => { if (force) forced = true; if (!raf) raf = requestAnimationFrame(flush); };
-  /* בזמן גלילה מסמנים את הדף (is-scrolling), כדי שאנימציות קישוט קטנות יעצרו לרגע ולא יתחרו בגלילה */
-  let idle = 0;
-  const root = document.documentElement;
+  /* בזמן גלילה (ועד 180 אלפיות אחריה):
+     1. קישוטים שפועמים כל הזמן ([data-deco]) נעצרים, כדי לא להתחרות בגלילה — מסמנים רק אותם (מחלקה hush).
+     2. במחשב עם עכבר: שכבה שקופה אחת (yu-shield) עולה מעל התוכן וחוסמת את העכבר, כדי שכרטיסים שעוברים מתחת
+        לעכבר שעומד במקום לא ידליקו אפקטי ריחוף.
+     פעם סימנו את כל הדף (מחלקה על html) — וזה הכריח את הדפדפן לחשב מחדש את העיצוב של כל רכיב בכל גלילה:
+     בדף עם מאות כרטיסים (ביטים) זה עלה שניות במחשב איטי. עכשיו משתנים רק הרכיבים האלה עצמם. */
+  let idle = 0, decos = null, shield = null;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const hush = (on) => {
+    if (!decos) decos = document.querySelectorAll("[data-deco]");
+    decos.forEach((el) => el.classList.toggle("hush", on));
+    if (fine) {
+      if (!shield && on) { shield = document.createElement("div"); shield.className = "yu-shield"; shield.setAttribute("aria-hidden", "true"); document.body.appendChild(shield); }
+      if (shield) shield.hidden = !on;
+    }
+  };
   addEventListener("scroll", () => {
     req(false);
-    if (!idle) root.classList.add("is-scrolling");
-    clearTimeout(idle); idle = setTimeout(() => { idle = 0; root.classList.remove("is-scrolling"); }, 180);
+    if (!idle) hush(true);
+    clearTimeout(idle); idle = setTimeout(() => { idle = 0; hush(false); }, 180);
   }, { passive: true });
   addEventListener("resize", () => req(true));
   window.YU_FRAME = {

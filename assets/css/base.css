@@ -86,10 +86,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* אנימציות שרצות כל הזמן נעצרות כשהן מחוץ למסך (motion.js מוסיף off) */
 .off, .off * { animation-play-state: paused !important; }
 /* קישוטים שפועמים כל הזמן (data-deco) נעצרים בזמן גלילה וממשיכים כשהיא נגמרת */
-.is-scrolling [data-deco], .is-scrolling [data-deco] * { animation-play-state: paused !important; }
+.hush, .hush * { animation-play-state: paused !important; }
 /* בזמן גלילה העכבר לא "מרחף": כרטיסים שעוברים מתחת לעכבר שעומד במקום לא מפעילים אפקטים שמכבידים על הגלילה */
 /* רק עם עכבר: במסך מגע זה היה חוסם נגיעה מיד אחרי גלילה */
-@media (hover: hover) and (pointer: fine) { .is-scrolling main { pointer-events: none; } }
+/* זה נעשה בשכבה שקופה אחת (frame.js יוצר אותה, רק במחשב עם עכבר) — לא בסימון כל הדף, שמכריח חישוב עיצוב מחדש לכל רכיב.
+   מתחת לסרגל העליון (50), לפס הצד (40) ולאור העוקב (39), כך שהם לא נחסמים */
+.yu-shield { position: fixed; inset: 0; z-index: 38; }
+.yu-shield[hidden] { display: none; }
 .card.is-hot::after { opacity: 1; }
 
 /* אור רך שעוקב אחרי העכבר בכל הדף (motion.js יוצר אותו, רק במחשב עם עכבר).

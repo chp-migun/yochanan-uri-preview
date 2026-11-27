@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2504 236" width="2504" height="236">
+  <!-- כותרת המסך "STYLE" והלשוניות, מצוירות מחדש בחדות. אותן מידות בדיוק כמו התמונה המקורית (header-sharpened.png),
+       כך שאפשר להחליף אחת באחת -->
+  <defs>
+    <pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#47494d"/><rect width="8" height="4" fill="#2e2f32"/>
+    </pattern>
+    <linearGradient id="tab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7075"/><stop offset="1" stop-color="#3b3d41"/></linearGradient>
+    <linearGradient id="on" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe2e6"/><stop offset=".55" stop-color="#b9bdc3"/><stop offset="1" stop-color="#9ba0a7"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".5" stop-color="#000" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="2504" height="236" fill="#000"/>
+  <rect y="88" width="2504" height="120" fill="url(#lines)"/>
+  <rect y="88" width="2504" height="120" fill="url(#fade)"/>
+  <rect y="88" width="2504" height="2" fill="#5c5f63"/>
+  <text x="1252" y="78" text-anchor="middle" font-family="'Times New Roman',Times,Georgia,serif" font-weight="700" font-size="92" fill="#fff" letter-spacing="1">STYLE</text>
+
+  <g stroke="#1b1c1f" stroke-width="3" fill="url(#tab)">
+    <path d="M1290 207C1304 207 1306 126 1318 112Q1324 102 1338 102H1527Q1541 102 1547 112C1559 126 1561 207 1575 207Z"/>
+    <path d="M1582 207C1596 207 1598 126 1610 112Q1616 102 1630 102H1826Q1840 102 1846 112C1858 126 1860 207 1874 207Z"/>
+    <path d="M2192 207C2206 207 2208 126 2220 112Q2226 102 2240 102H2440Q2454 102 2460 112C2472 126 2474 207 2488 207Z"/>
+  </g>
+  <!-- הפס הבהיר שמתחת ללשוניות, והלשונית הפעילה (HD1) שמתמזגת בו -->
+  <rect y="206" width="2504" height="30" fill="#9ba0a7"/>
+  <rect y="206" width="2504" height="2" fill="#c4c8cd"/>
+  <path d="M1866 208C1886 208 1892 126 1904 112Q1910 102 1924 102H2142Q2156 102 2162 112C2174 126 2180 208 2200 208Z" fill="url(#on)" stroke="#e9ecef" stroke-width="2.5"/>
+  <rect x="1872" y="204" width="322" height="8" fill="#9ba0a7"/>
+
+  <g font-family="'Times New Roman',Times,Georgia,serif" font-weight="700" font-size="60" text-anchor="middle">
+    <g fill="#8a8d92" transform="translate(0 2)">
+      <text x="1432" y="176">PRESET</text><text x="1728" y="176">USER</text><text x="2340" y="176">USB1</text>
+    </g>
+    <g fill="#16171a">
+      <text x="1432" y="174">PRESET</text><text x="1728" y="174">USER</text><text x="2340" y="174">USB1</text>
+      <text x="2033" y="174">HD1</text>
+    </g>
+  </g>
+</svg>

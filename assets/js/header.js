@@ -27,6 +27,9 @@
   });
   /* נכנסים עם המקלדת לסרגל — הוא חוזר */
   bar.addEventListener("focusin", () => { away = false; bar.classList.remove("away"); });
+  /* קוד אחר יכול להחזיר את הסרגל לרגע (למשל כשמקצב "עף" לעגלה). מאפסים גם את צבירת הכיוון,
+     כדי שהגלילה הבאה לא תסתיר אותו מיד */
+  window.YU_BAR = { show() { acc = 0; if (away) { away = false; bar.classList.remove("away"); } } };
 
   /* "עוד" */
   document.querySelectorAll(".yu-more").forEach((m) => {

@@ -34,6 +34,9 @@
   let lastScroll = 0;
   addEventListener("scroll", () => { lastScroll = performance.now(); }, { passive: true });
   function hover(card) {
+    /* data-still: כרטיס בלי נטייה והילה (ברשימות צפופות, כמו המקצבים: הילה שזזה בתוך כל כרטיס שהעכבר עובר עליו
+       מציירת אותו מחדש בכל תזוזה — במחשב איטי זה הכפיל את העבודה). ריחוף קל בעיצוב בלבד במקום. */
+    if (card.dataset.still != null) return;
     let tx = .5, ty = .5, x = .5, y = .5, rect = null, on = false, job = null;
     const tilt = +(card.dataset.tilt || 6);
     const glow = document.createElement("span"); glow.className = "card-glow"; glow.setAttribute("aria-hidden", "true");
