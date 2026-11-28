@@ -51,6 +51,10 @@
       cart: '<svg class="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><svg class="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
       heart: (window.YU_FAV && YU_FAV.HEART) || "",               /* הלב של המועדפים (fav.js) */
     };
+    /* דף המקצב: למקצב שנבנה לו דף חדש (h) — אותה כתובת /product/.../ אבל מתוך האתר הזה, לפי הקישור של הלוגו לדף הבית.
+       כך זה עובד גם באתר האמיתי, גם במחשב וגם בקישור הבדיקה (שם האתר בתת-תיקייה). למקצב בלי דף חדש — הדף המקורי */
+    const HOME = (document.querySelector(".yu-logo") || {}).href || location.origin + "/";
+    const pageOf = (x) => { if (!x.h) return x.u; try { return new URL(new URL(x.u).pathname.replace(/^\//, ""), HOME).href; } catch { return x.u; } };
     /* הסל (cart.js) צריך לדעת שם ומחיר של כל מקצב */
     if (window.YU_CART) YU_CART.known(ALL);
 
@@ -67,7 +71,7 @@
         <div class="b-beat-top">
           <button type="button" class="b-play" aria-pressed="false" aria-label="נגינה: ${esc(x.n)}">${I.play}</button>
           <div class="b-beat-id">
-            <h3 class="b-beat-name"><a href="${esc(x.u)}"><bdi>${esc(x.n)}</bdi></a></h3>
+            <h3 class="b-beat-name"><a href="${esc(pageOf(x))}"><bdi>${esc(x.n)}</bdi></a></h3>
             ${x.f ? `<span class="b-beat-folder">${I.folder}<bdi>${esc(x.f)}</bdi></span>` : ""}
           </div>
           <span class="eq b-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -293,6 +297,14 @@
     Object.defineProperty(window.YU_BEATS, "now", { get: () => nowId });
 
     apply();
+    /* הגעה מדף של מקצב: #favs — רק המועדפים (הלב בסרגל), #folder=שם — התיקייה (פירורי הלחם) */
+    const byHash = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (h === "favs") YU_BEATS.showFavs();
+      else if (h.startsWith("folder=") && YU_BEATS.folders.includes(h.slice(7))) YU_BEATS.showFolder(h.slice(7));
+    };
+    byHash();
+    addEventListener("hashchange", byHash);
   }
 
   /* 2. הפעמון בגרסת הבדיקה */

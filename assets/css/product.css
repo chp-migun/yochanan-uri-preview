@@ -1,0 +1,238 @@
+/* דף מקצב בודד (/product/השם/). משתמש ב-base / site / home / beats (הלב, ההורדה, כפתור הסל, העובדות),
+   ומוסיף רק את מה שייחודי לדף.
+   אבן 1: הפתיח — פרטים וקנייה מצד אחד, "עמדת הנגינה" מהצד השני. */
+
+/* ===== הפתיח ===== */
+.pd-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 88vh; min-height: 88svh; display: grid; align-items: center; padding: 118px 0 64px; }
+/* קווי הגל ברקע — חלשים יותר מבדף "ביטים", כדי שהעין תלך לעמדת הנגינה */
+.pd-stage { opacity: .5; }
+.pd-in { position: relative; }
+/* פס יצירת הקשר הצף (yu-rail, בצד, עד 70 פיקסלים מהקצה) עלה על עמדת הנגינה במסכים של 1020–1360: משאירים לו מקום */
+@media (min-width: 1021px) { .page-product main .wrap { padding-inline-end: max(0px, calc(96px - (100vw - min(1200px, 100vw - 32px)) / 2)); } }
+
+/* פירורי הלחם: ביטים ‹ תיקייה ‹ שם */
+.pd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: clamp(22px, 3vw, 34px); font-size: 15px; color: var(--muted); animation: rise .8s var(--ease) both; }
+.pd-crumbs a { color: #c9d4e6; text-decoration: none; transition: color .25s var(--ease); }
+.pd-crumbs a:hover { color: var(--ice); }
+.pd-crumbs [aria-current] { color: var(--muted); }
+.pd-sep { opacity: .5; }
+
+.pd-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 76px); align-items: center; }
+
+/* ----- הצד של הפרטים ----- */
+.pd-info { display: grid; gap: 22px; justify-items: start; min-width: 0; }
+.pd-eyebrow { animation: rise .9s var(--ease) .05s both; }
+.pd-title { margin: 0; font-size: clamp(46px, 6.6vw, 96px); line-height: .98; max-width: 100%; overflow-wrap: anywhere; animation: rise 1s var(--ease) .12s both; }
+
+/* שלושת הפרטים: פס אחד מחולק */
+.pd-meta { display: flex; flex-wrap: wrap; margin: 0; border: 1px solid var(--line); border-radius: 18px; background: rgba(5, 9, 28, .6); overflow: hidden; animation: rise 1s var(--ease) .2s both; }
+.pd-meta > div { flex: 1 1 auto; padding: 13px 22px 14px; border-inline-start: 1px solid var(--line); min-width: 0; }
+.pd-meta > div:first-child { border-inline-start: 0; }
+.pd-meta dt { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.pd-meta dd { margin: 0; font-size: 18px; color: #eef4fb; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+/* הנקודה הפועמת לפי הקצב: פועמת רק בזמן נגינה */
+.pd-hero.playing .pd-bpm .b-pulse { animation: b-pulse calc(60s / var(--bpm, 120)) ease-out infinite; }
+
+/* המחיר והכפתורים */
+.pd-buybox { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 18px 20px 18px 22px; border-radius: 22px;
+  border: 1px solid rgba(181, 252, 254, .2); background: linear-gradient(135deg, rgba(86, 250, 255, .07), rgba(6, 10, 31, .7) 60%);
+  animation: rise 1s var(--ease) .28s both; }
+.pd-price { margin: 0; display: grid; gap: 2px; }
+.pd-price b { font-size: clamp(30px, 3vw, 40px); line-height: 1.05; color: #fff; }
+.pd-price small { font-size: 14px; color: var(--muted); }
+.pd-act { display: flex; align-items: center; gap: 12px; }
+.pd-buy { --h: 58px; padding: 0 30px; font-size: 18px; gap: 10px; }
+.pd-buy svg { width: 22px; height: 22px; }
+.pd-buy .i-in { display: none; }
+.pd-buy.in-cart { background: rgba(181, 252, 254, .08); color: var(--ice); box-shadow: inset 0 0 0 1px rgba(181, 252, 254, .5); }
+.pd-buy.in-cart:hover { background: rgba(181, 252, 254, .14); box-shadow: inset 0 0 0 1px var(--ice), 0 0 22px rgba(86, 250, 255, .2); }
+.pd-act .b-fav, .pd-act .b-dl { width: 52px; height: 52px; }
+
+/* העובדות: רשימה צפופה (אותם כרטיסים כמו בדף "ביטים", קטנים יותר) */
+.pd-facts { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; width: 100%; }
+.pd-fact { padding: 12px 16px; font-size: 15px; border-radius: 14px; animation-delay: calc(.36s + var(--d, 0s)); }
+.pd-fact svg { width: 22px; height: 22px; }
+
+/* ----- עמדת הנגינה ----- */
+.pd-deck { position: relative; display: grid; gap: 18px; padding: 18px clamp(18px, 2.4vw, 28px) 22px; border-radius: 30px;
+  border: 1px solid rgba(181, 252, 254, .22);
+  background: radial-gradient(120% 80% at 50% 0%, rgba(86, 250, 255, .1), transparent 60%), linear-gradient(180deg, #0a1030, #04071a);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+  animation: rise 1.1s var(--ease) .18s both; }
+.pd-deck-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: #c9d4e6; min-width: 0; }
+.pd-deck-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pd-deck-brand bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pd-deck-brand .yu-y { width: 22px; height: 22px; flex: none; }
+.pd-deck-leds { display: flex; gap: 6px; flex: none; }
+.pd-deck-leds i { width: 7px; height: 7px; border-radius: 50%; background: #1b2442; }
+.pd-deck-leds i:first-child { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.pd-deck.playing .pd-deck-leds i:nth-child(2) { background: var(--ice); box-shadow: 0 0 8px var(--ice); }
+
+/* הבמה: עיגול גדול עם כפתור הנגינה, טבעת מסתובבת בזמן נגינה ופס תדרים */
+.pd-stagebox { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden;
+  background: radial-gradient(closest-side, rgba(86, 250, 255, .16), transparent 70%), #030617; border: 1px solid rgba(181, 252, 254, .1); }
+.pd-ring { position: absolute; width: min(58%, 260px); aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 55%, rgba(86, 250, 255, .9) 75%, var(--ice) 80%, transparent 82%);
+  -webkit-mask: radial-gradient(closest-side, transparent 92%, #000 93%); mask: radial-gradient(closest-side, transparent 92%, #000 93%);
+  opacity: .35; transition: opacity .5s var(--ease); }
+.pd-deck.playing .pd-ring { opacity: 1; animation: pd-spin 2.4s linear infinite; }
+@keyframes pd-spin { to { rotate: 1turn; } }
+.pd-play { position: relative; display: grid; place-items: center; width: clamp(96px, 12vw, 132px); aspect-ratio: 1; border-radius: 50%; border: 0; cursor: pointer;
+  background: linear-gradient(140deg, var(--cyan), var(--ice)); color: #021018;
+  box-shadow: 0 0 0 10px rgba(86, 250, 255, .08), 0 0 50px rgba(86, 250, 255, .45);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.pd-play:hover { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(86, 250, 255, .1), 0 0 70px rgba(86, 250, 255, .6); }
+.pd-play:active { transform: scale(.97); }
+.pd-play svg { width: 42%; height: 42%; }
+.pd-play .i-play { translate: 6% 0; }
+.pd-play .i-pause, .pd-deck.playing .pd-play .i-play { display: none; }
+.pd-deck.playing .pd-play .i-pause { display: block; }
+.pd-deck.loading .pd-play { animation: pd-wait 1s ease-in-out infinite; }
+@keyframes pd-wait { 50% { box-shadow: 0 0 0 18px rgba(86, 250, 255, .04), 0 0 30px rgba(86, 250, 255, .3); } }
+/* פס התדרים: עומד עד שמנגנים */
+.pd-eq { position: absolute; bottom: 16px; height: 22px; gap: 4px; }
+.pd-eq i { width: 4px; animation-play-state: paused; }
+.pd-eq i:nth-child(6) { animation-delay: -.6s; } .pd-eq i:nth-child(7) { animation-delay: -.15s; }
+.pd-deck.playing .pd-eq i { animation-play-state: running; }
+
+/* ===== אבן 2: צורת הגל, שהיא גם פס ההתקדמות =====
+   שתי שכבות של אותו גל. העליונה (בהירה) נחשפת משמאל לימין עם הנגינה: עטיפה זזה שמאלה והתוכן שבתוכה ימינה
+   באותו שיעור — כך רק הזזות (בלי לצייר מחדש), והגל עצמו לא נמתח */
+.pd-wave { position: relative; height: 76px; cursor: pointer; touch-action: none; overflow: hidden; border-radius: 10px; }
+.pd-w { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pd-w path { fill: none; stroke-linecap: round; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.pd-w-base path { stroke: rgba(181, 252, 254, .2); transition: stroke .3s var(--ease); }
+.pd-wave:hover .pd-w-base path, .pd-wave.drag .pd-w-base path { stroke: rgba(181, 252, 254, .3); }
+.pd-clip, .pd-clip-in { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+.pd-clip { transform: translateX(-100%); }
+.pd-clip-in { transform: translateX(100%); }
+/* קו המיקום מתחת לעכבר, עם הזמן באותה נקודה (רק במחשב) */
+.pd-hover { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: rgba(181, 252, 254, .75); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.pd-hover-t { position: absolute; top: 2px; left: 6px; padding: 1px 6px; border-radius: 6px; font-size: 12px; color: #021018; background: var(--ice); white-space: nowrap; }
+.pd-hover.flip .pd-hover-t { left: auto; right: 6px; }
+@media (hover: hover) and (pointer: fine) { .pd-wave:hover .pd-hover { opacity: 1; } }
+.pd-time { display: flex; justify-content: space-between; margin-top: -8px; font-size: 14px; color: var(--muted); }
+/* הבמה "נושמת" בקצב של המקצב בזמן נגינה: הילה שנדלקת ודועכת בכל פעימה (שקיפות בלבד) */
+.pd-stagebox::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(86, 250, 255, .22), transparent 75%); opacity: 0; pointer-events: none; }
+.pd-deck.playing .pd-stagebox::before { animation: pd-beat calc(60s / var(--bpm, 120)) ease-out infinite; }
+@keyframes pd-beat { 0% { opacity: 1; } 70%, 100% { opacity: 0; } }
+.pd-note { margin: -6px 0 0; text-align: center; font-size: 14px; color: var(--muted); min-height: 1.4em; }
+.pd-deck.err .pd-note { color: #ffb1c8; }
+
+/* ===== אבן 3: להמשיך משם ===== */
+/* שורה עליונה: פירורי הלחם מצד אחד, הקודם/הבא בתיקייה מהצד השני */
+.pd-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; margin-bottom: clamp(22px, 3vw, 34px); }
+.pd-top .pd-crumbs { margin-bottom: 0; }
+.pd-steps { display: flex; gap: 8px; animation: rise .8s var(--ease) .1s both; }
+.pd-step { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 230px; padding: 7px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(5, 9, 28, .55); color: #e6edf8; text-decoration: none; transition: border-color .3s var(--ease), background-color .3s var(--ease); }
+.pd-step:hover { border-color: rgba(181, 252, 254, .45); background: rgba(181, 252, 254, .06); }
+.pd-step > span:not(.pd-arrow) { display: grid; min-width: 0; }
+.pd-step small { font-size: 12px; color: var(--muted); }
+.pd-step bdi { font: 600 15px/1.25 var(--num); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pd-arrow { color: var(--cyan); font-size: 18px; }
+
+/* עוד מהתיקייה / באותו סגנון — אותם כרטיסים כמו בדף "ביטים" */
+.pd-more { padding: clamp(50px, 7vw, 100px) 0 0; }
+.pd-more + .pd-more { padding-top: clamp(40px, 5vw, 70px); }
+.pd-head { grid-template-columns: 1fr auto; align-items: end; column-gap: 20px; }
+.pd-head .eyebrow, .pd-head .sec-title { grid-column: 1; }
+.pd-head .sec-title { margin-bottom: 0; }
+.pd-all { grid-column: 2; grid-row: 1 / span 2; align-self: end; font-weight: 600; font-size: 15px; color: var(--ice); text-decoration: none; white-space: nowrap; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(181, 252, 254, .28); transition: background-color .3s var(--ease), color .3s var(--ease); }
+.pd-all:hover { background: var(--ice); color: #021018; }
+
+/* הסטים: מרווח קטן יותר מבדף "ביטים", ולמטה — בניית סט אישי */
+.pd-sets { padding-top: clamp(30px, 5vw, 70px); }
+.pd-own { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin-top: 22px; padding: 18px 22px; border-radius: 20px; border: 1px dashed rgba(181, 252, 254, .28); }
+.pd-own p { margin: 0; font-size: 17px; color: #d7e1f0; }
+.pd-own .btn { --h: 50px; padding: 0 24px; }
+
+@media (max-width: 900px) {
+  .pd-head { grid-template-columns: 1fr; }
+  .pd-all { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }
+  /* בטלפון ובטאבלט: הכרטיסים בשורה שנגללת לרוחב, כל כרטיס נעצר במקום */
+  .pd-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; scrollbar-width: none; }
+  .pd-strip::-webkit-scrollbar { display: none; }
+  .pd-strip > .b-beat { flex: 0 0 min(84%, 360px); scroll-snap-align: start; }
+}
+@media (max-width: 600px) {
+  /* בטלפון "הקודם / הבא" יורדים לסוף הפתיח, כדי שהשם, הנגינה והקנייה יישארו במסך הראשון */
+  .pd-in { display: flex; flex-direction: column; }
+  .pd-top { display: contents; }
+  .pd-crumbs { order: 1; margin-bottom: 18px; }
+  .pd-grid { order: 2; }
+  .pd-steps { order: 3; width: 100%; margin-top: 18px; }
+  .pd-step { flex: 1 1 0; max-width: none; }
+  .pd-next { justify-content: flex-end; }
+}
+
+/* ===== אבן 4: שיתוף ===== */
+.pd-share { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; animation: rise 1s var(--ease) .32s both; }
+.pd-share-l { font-size: 14px; color: var(--muted); margin-inline-end: 4px; }
+.pd-sh { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(5, 9, 28, .55); color: #c9d4e6; cursor: pointer;
+  transition: border-color .3s var(--ease), color .3s var(--ease), background-color .3s var(--ease); }
+.pd-sh:hover { border-color: rgba(181, 252, 254, .45); color: var(--ice); }
+.pd-sh[hidden] { display: none; }   /* בלי זה ה-display של הכפתור גובר על hidden, וכפתור השיתוף של המכשיר הופיע גם במחשב */
+.pd-sh svg { width: 19px; height: 19px; }
+.pd-sh.done { border-color: var(--cyan); color: var(--cyan); background: rgba(86, 250, 255, .08); }
+.pd-share-msg { font-size: 14px; color: var(--teal); min-height: 1.2em; }
+
+/* ===== אבן 4: פס הקנייה הצמוד (רק בטלפון ובטאבלט) =====
+   יושב מתחת למסך, ועולה בהזזה בלבד כשהקנייה שבפתיח יוצאת מהמסך */
+.pd-dock { display: none; }
+@media (max-width: 900px) {
+  .pd-dock { position: fixed; z-index: 44; inset: auto 8px max(8px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px;
+    padding: 8px 8px 8px 10px; border-radius: 20px; border: 1px solid rgba(181, 252, 254, .25); background: rgba(5, 8, 24, .97);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .3);
+    transform: translateY(calc(100% + 20px)); transition: transform .45s var(--ease); }
+  .pd-dock.on { transform: none; }
+  .pd-dock-play { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+    background: linear-gradient(140deg, var(--cyan), var(--ice)); color: #021018; }
+  .pd-dock-play svg { width: 20px; height: 20px; }
+  .pd-dock-play .i-pause, .pd-dock.playing .pd-dock-play .i-play { display: none; }
+  .pd-dock.playing .pd-dock-play .i-pause { display: block; }
+  .pd-dock-info { display: grid; min-width: 0; flex: 1; }
+  .pd-dock-info b { font: 700 16px/1.2 var(--num); color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pd-dock-info small { font-size: 13px; color: var(--muted); }
+  .pd-dock .pd-dock-buy { --h: 46px; flex: none; padding: 0 18px; font-size: 16px; }
+  .pd-dock .pd-dock-buy svg { width: 19px; height: 19px; }
+  /* כדי שהפס לא יסתיר את סוף הדף */
+  .page-product .yu-foot { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .pd-dock { transition: none; } .pd-share { animation: none; } }
+
+/* ===== טאבלט וטלפון: עמודה אחת, ובמסך הראשון — השם, הנגינה, המחיר והקנייה.
+   הצד של הפרטים "נפתח" (display: contents), כך שעמדת הנגינה נכנסת בין השם לפרטים ===== */
+@media (max-width: 900px) {
+  .pd-hero { min-height: 0; padding: 100px 0 44px; }
+  .pd-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pd-info { display: contents; }
+  .pd-eyebrow { order: 1; justify-self: start; }
+  .pd-title { order: 2; justify-self: start; }
+  .pd-deck { order: 3; margin-top: 6px; gap: 14px; padding: 14px 16px 16px; border-radius: 24px; }
+  .pd-meta { order: 4; justify-self: start; }
+  .pd-buybox { order: 5; }
+  .pd-facts { order: 6; }
+  .pd-stagebox { aspect-ratio: 2 / 1; }
+  .pd-ring { width: min(44%, 220px); }
+  .pd-eq { bottom: 10px; height: 18px; }
+  .pd-wave { height: 64px; }
+  .pd-w path { stroke-width: 1.8; }
+}
+@media (max-width: 600px) {
+  .pd-crumbs { font-size: 14px; }
+  .pd-meta > div { padding: 11px 14px 12px; }
+  .pd-meta dd { font-size: 16px; }
+  .pd-buybox { padding: 16px; }
+  /* כדי שכפתור הסל ייכנס במסך הראשון: במה נמוכה יותר, והשורה שמתחת לגל רק כשיש תקלה */
+  .pd-stagebox { aspect-ratio: 2.4 / 1; }
+  .pd-deck:not(.err) .pd-note { display: none; }
+  .pd-act { width: 100%; }
+  .pd-buy { flex: 1; padding: 0 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-crumbs, .pd-eyebrow, .pd-title, .pd-meta, .pd-buybox, .pd-deck, .pd-fact { animation: none; }
+  .pd-deck.playing .pd-ring, .pd-deck.playing .pd-stagebox::before { animation: none; }
+  .pd-hero.playing .pd-bpm .b-pulse { animation: none; opacity: 1; }
+}

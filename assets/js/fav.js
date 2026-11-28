@@ -35,7 +35,13 @@
     head.innerHTML = HEART + '<span class="yc-badge yf-badge" hidden></span>';
     badge = head.querySelector(".yf-badge");
     cartIcon.before(head);
-    head.addEventListener("click", () => { if (window.YU_BEATS && YU_BEATS.showFavs) YU_BEATS.showFavs(); });
+    /* בדף "ביטים" — מסנן את הרשימה. בדף של מקצב בודד — עובר לדף "ביטים" ומציג שם את המועדפים (#favs).
+       הכתובת נלקחת מהקישור "ביטים" שבסרגל, כדי שתעבוד גם בקישור הבדיקה (תת-תיקייה) */
+    head.addEventListener("click", () => {
+      if (window.YU_BEATS && YU_BEATS.showFavs) return YU_BEATS.showFavs();
+      const a = document.querySelector('.yu-nav a[href$="/all-rhythms/"], a[href$="/all-rhythms/"]');
+      if (a) location.href = a.href + "#favs";
+    });
   }
   /* הודעה לקוראי מסך, ולמקרה שהשמירה נכשלה */
   const live = document.createElement("p");
