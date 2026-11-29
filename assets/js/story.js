@@ -261,13 +261,39 @@
 
   /* ===== פרק 5: המספרים =====
      29/11 (חיים): הפרק כבר לא מוצמד, והספירה לא צמודה לגלילה — מי שעצר באמצע ראה מספר חלקי ("לא משקף את המציאות").
-     הספירה עצמה ב-motion.js ([data-count]): פעם אחת כשהמספר מגיע למסך, ותמיד עד המספר האמיתי.
-     כאן נשארו רק שלוש שכבות הספרות הענקיות שברקע — קישוט שזז לרוחב לפי מקום הפרק במסך, כל שכבה במהירות אחרת (עומק),
+     הספירה ([data-run]) רצה מעצמה, לפי זמן ולא לפי גלילה, ותמיד נעצרת על המספר האמיתי:
+       · מתחילה רק כשהמספרים באמת באמצע המסך (קודם התחילה כבר כשהציצו בתחתית ונגמרה לפני שהגיעו לעין — חיים לא ראה אותה רצה);
+       · 2.2 שניות, כל עמודה מתחילה רגע אחרי הקודמת, ומאטה לקראת הסוף;
+       · יוצאים מהפרק לגמרי וחוזרים — היא רצה שוב מ-0.
+     בלי סקריפט, או במכשיר עם "פחות תנועה" — המספרים האמיתיים כתובים בדף מלכתחילה.
+     ברקע: שלוש שכבות של ספרות ענקיות — קישוט שזז לרוחב לפי מקום הפרק במסך, כל שכבה במהירות אחרת (עומק),
      ובעכבר כל אחת בעוצמה אחרת. */
   const stats = document.querySelector(".stats");
   if (stats && !still) {
-    /* המספרים מחכים ב-0 עד שהספירה מתחילה (אחרת רואים לרגע את המספר האמיתי, ואז קפיצה ל-0) */
-    stats.querySelectorAll("[data-count]").forEach((b) => { if (!b.dataset.counted) b.textContent = "0"; });
+    const runs = [...stats.querySelectorAll("[data-run]")].map((b) => ({ b, to: +b.dataset.run, shown: -1 }));
+    const grid = stats.querySelector(".stats-grid");
+    const DUR = 2200, STEP = 180;
+    let t0 = 0, cjob = null;
+    const show = (r, v) => { if (v !== r.shown) { r.shown = v; r.b.textContent = v; } };
+    runs.forEach((r) => show(r, 0));                 /* מחכים ב-0 עד שהספירה מתחילה */
+    const tick = { live: true, write() {
+      const t = performance.now() - t0;
+      let done = true;
+      runs.forEach((r, i) => {
+        const k = Math.min(1, Math.max(0, (t - i * STEP) / DUR));
+        show(r, Math.round(r.to * easeOut(k)));
+        if (k < 1) done = false;
+      });
+      if (done) { YU_FRAME.remove(cjob); cjob = null; }
+    } };
+    const start = () => { if (cjob) return; t0 = performance.now(); cjob = YU_FRAME.add(tick); YU_FRAME.wake(); };
+    const reset = () => { if (cjob) { YU_FRAME.remove(cjob); cjob = null; } runs.forEach((r) => show(r, 0)); };
+    let armed = true;
+    /* מתחילים כשהמספרים נכנסים לרצועה האמצעית של המסך */
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && armed) { armed = false; start(); } },
+      { rootMargin: "-30% 0px -30% 0px" }).observe(grid);
+    /* יצאו מהמסך לגמרי — מאפסים, כדי שבחזרה זה ירוץ שוב */
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !armed) { armed = true; reset(); } }).observe(grid);
     const ghosts = [...stats.querySelectorAll(".ghost")].map((el) => ({ el, depth: +el.dataset.depth }));
     let tx = 0, ty = 0, mx = 0, my = 0, lastP = -1;
     const job = YU_FRAME.add({
