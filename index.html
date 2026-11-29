@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/css/base.css?v=1129h">
 <script src="assets/js/loader.js?v=1129d" async></script>
 <link rel="stylesheet" href="assets/css/site.css?v=1126d">
-<link rel="stylesheet" href="assets/css/home.css?v=1129e">
+<link rel="stylesheet" href="assets/css/home.css?v=1129g">
 </head>
 <body>
 <!-- מסך כניסה קצר: ה-Y נבנה מקווים ואז צוללים לתוכו (פעם אחת בכל ביקור; העיצוב ב-home.css) -->
@@ -168,38 +168,47 @@
     </div>
   </section>
 
-  <!-- ===== פרק 3 בסיפור: למי הסטים מתאימים — לרוחב =====
-       המסך נעצר, והגלילה למטה מזיזה הצידה שלושה לוחות (story.js). הלוח שבמרכז מתבהר והטקסט שלו עולה,
-       התמונה זזה לאט יותר מהלוח (עומק), ובמחשב היא זזה קלות נגד העכבר. -->
+  <!-- ===== פרק 3: למי הסטים מתאימים — שתי שורות קוביות (בקשת חיים, 29/11) =====
+       שורה עליונה: שלושת הקהלים, זזה ימינה. שורה תחתונה: חמשת הסטים (השמות והתמונות כמו בדף "ביטים"), זזה שמאלה.
+       story.js משכפל כל שורה כדי שהתנועה תהיה רציפה (העותקים מוסתרים מקוראי מסך ומהמקלדת),
+       והגלילה מאיצה את השורות לרגע — למטה בכיוון שלהן, למעלה הפוך. עכבר מעל שורה — היא נעצרת, כדי שיהיה נוח ללחוץ.
+       בלי תנועה (העדפה במכשיר): השורות נעצרות ואפשר לגלול אותן הצידה ביד. -->
   <section class="who" aria-labelledby="who-title">
-    <div class="who-pin">
-      <div class="wrap who-head">
-        <h2 class="sec-title" id="who-title">למי הסטים <span class="hl">מתאימים?</span></h2>
-        <div class="who-side">
-          <div class="who-count num" aria-hidden="true"><b>01</b><span>/ 03</span></div>
-          <!-- חצים להזזת הלוחות הצידה (story.js מציג אותם; בלי תנועה הם נשארים מוסתרים) -->
-          <div class="who-nav" hidden>
-            <button type="button" class="who-arrow" data-dir="-1" aria-label="הלוח הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="who-arrow" data-dir="1" aria-label="הלוח הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
+    <div class="wrap who-head reveal">
+      <h2 class="sec-title" id="who-title">למי הסטים <span class="hl">מתאימים?</span></h2>
+    </div>
+    <div class="who-rows reveal">
+      <div class="who-row" data-dir="1">
+        <div class="who-belt">
+          <a class="wc wc-aud" href="all-rhythms/">
+            <img src="assets/img/for-keyboardists.webp" alt="" width="642" height="642" loading="lazy" decoding="async">
+            <span class="wc-body"><b class="wc-name">קלידנים</b><span class="wc-text">גם למתחילים וגם לקלידנים מנוסים וגדולים - אם אתם מחפשים להישמע מיליון דולר, להעיף את הרחבה ולהיות הכי מעודכנים וצעירים שיש - סט המקצבים שלנו זה בדיוק מה שאתם צריכים!</span></span>
+          </a>
+          <a class="wc wc-aud" href="all-rhythms/">
+            <img src="assets/img/for-orchestras.webp" alt="" width="642" height="642" loading="lazy" decoding="async">
+            <span class="wc-body"><b class="wc-name">בעלי תזמורות</b><span class="wc-text">כשהאירוע הופך מעצמו לדיסקוטק זה הזמן לפרגן לתזמורת לנוח ולתת למקצבים הכי בועטים בשוק להיכנס לתמונה! את ההשפעה על הריקודים תראו כבר בשנייה הראשונה…</span></span>
+          </a>
+          <a class="wc wc-aud" href="all-rhythms/">
+            <img src="assets/img/for-studios.webp" alt="" width="635" height="642" loading="lazy" decoding="async">
+            <span class="wc-body"><b class="wc-name">אולפניסטים</b><span class="wc-text">רוצים להעיף פלייבקים תוך דקות ולהרוויח הרבה יותר? סט המקצבים שלנו יעשה בשבילכם את כל העבודה ויאפשרו לכם להוציא פלייבקים איכותיים ועיבודים חדשניים באפס מאמץ!</span></span>
+          </a>
         </div>
       </div>
-      <div class="who-track">
-        <a class="who-panel" href="all-rhythms/">
-          <div class="who-img"><img src="assets/img/for-keyboardists.webp" alt="" width="642" height="642" decoding="async"></div>
-          <div class="who-body"><span class="who-n num">01</span><h3>קלידנים</h3><p>גם למתחילים וגם לקלידנים מנוסים וגדולים - אם אתם מחפשים להישמע מיליון דולר, להעיף את הרחבה ולהיות הכי מעודכנים וצעירים שיש - סט המקצבים שלנו זה בדיוק מה שאתם צריכים!</p><span class="who-go">לכל המקצבים <span aria-hidden="true">←</span></span></div>
-        </a>
-        <a class="who-panel" href="all-rhythms/">
-          <div class="who-img"><img src="assets/img/for-orchestras.webp" alt="" width="642" height="642" decoding="async"></div>
-          <div class="who-body"><span class="who-n num">02</span><h3>בעלי תזמורות</h3><p>כשהאירוע הופך מעצמו לדיסקוטק זה הזמן לפרגן לתזמורת לנוח ולתת למקצבים הכי בועטים בשוק להיכנס לתמונה! את ההשפעה על הריקודים תראו כבר בשנייה הראשונה…</p><span class="who-go">לכל המקצבים <span aria-hidden="true">←</span></span></div>
-        </a>
-        <a class="who-panel" href="all-rhythms/">
-          <div class="who-img"><img src="assets/img/for-studios.webp" alt="" width="635" height="642" decoding="async"></div>
-          <div class="who-body"><span class="who-n num">03</span><h3>אולפניסטים</h3><p>רוצים להעיף פלייבקים תוך דקות ולהרוויח הרבה יותר? סט המקצבים שלנו יעשה בשבילכם את כל העבודה ויאפשרו לכם להוציא פלייבקים איכותיים ועיבודים חדשניים באפס מאמץ!</p><span class="who-go">לכל המקצבים <span aria-hidden="true">←</span></span></div>
-        </a>
-      </div>
-      <div class="wrap"><div class="who-bar" aria-hidden="true"><i></i></div></div>
     </div>
+    <!-- לשורת הסטים כותרת משלה — אותו נוסח כמו בדף "ביטים" -->
+    <div class="wrap who-sub-head reveal"><span class="eyebrow">סטים מוכנים</span><h3 class="who-sub">כל <span class="hl">הסטים</span></h3></div>
+    <div class="who-rows reveal">
+      <div class="who-row" data-dir="-1">
+        <div class="who-belt">
+          <a class="wc wc-set" href="https://yochananuri.com/product/maestro/"><img src="assets/img/set-maestro.webp" alt="" width="975" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>מאסטרו</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
+          <a class="wc wc-set" href="https://yochananuri.com/product/premium/"><img src="assets/img/set-premium.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>פלטינום</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
+          <a class="wc wc-set" href="https://yochananuri.com/product/electronic/"><img src="assets/img/set-electronic.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>אלקטרוני</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
+          <a class="wc wc-set" href="https://yochananuri.com/product/acoustic/"><img src="assets/img/set-acoustic.webp" alt="" width="706" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>אקוסטי</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
+          <a class="wc wc-set" href="https://yochananuri.com/product/sultan-motif/"><img src="assets/img/set-sultan.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>סולטון + מוטיף</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap who-foot reveal"><a class="btn btn-main" href="all-rhythms/">לכל המקצבים <span aria-hidden="true">←</span></a></div>
   </section>
 
   <section class="custom-sec" aria-label="סט בהתאמה אישית">
@@ -516,7 +525,7 @@
 <script src="assets/js/home.js?v=1126d"></script>
 <script src="assets/js/logo-shape.js?v=1126a"></script>
 <script src="assets/js/waves.js?v=1129a"></script>
-<script src="assets/js/story.js?v=1129b"></script>
+<script src="assets/js/story.js?v=1129d"></script>
 <script src="assets/js/reviews.js?v=1126a"></script>
 <script src="assets/js/forms.js?v=1126a"></script>
 </body>
