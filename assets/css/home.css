@@ -88,6 +88,13 @@
 /* פרק 2: הקטע גבוה פי 2.8 מהמסך, ו-.usp-pin נשאר מוצמד. קו הגל עובר באמצע הגובה; שלוש תחנות על הקו,
    כרטיסים מעליו ומתחתיו לסירוגין. במחשב הקו אופקי, בטלפון אנכי (בצד ימין). */
 .usp { position: relative; height: 280vh; height: 280svh; }
+/* חפיפה עם הפתיח (תיקון 29/11 — "המסך שחור לגמרי אם עוצרים"): בסוף הפתיח המסך דוהה לשחור, ופעם הפתיח השחור עוד
+   עלה מסך שלם ורק אז הפרק הזה התחיל — כמעט שני מסכים בלי כלום (נמדד: 1,463 פיקסלים במחשב, 1,272 בטלפון).
+   עכשיו הפרק עולה על הפתיח: הוא מוצמד ומתחיל לרוץ כשהפתיח עוד דוהה (100 = המסך של הפתיח, 27 = 15% מהגלילה של הפרק),
+   כך שהגל נמתח מעל הגלים הדועכים והכרטיס הראשון מופיע בדיוק כשהפתיח נגמר. הפרק שקוף ובא אחרי הפתיח — ולכן מעליו. */
+.usp { margin-top: -127vh; margin-top: -127svh;
+  /* החץ "גללו למטה" (#next) נוחת כשהכרטיס הראשון כבר מלא (25% מ-180), ולא ברגע המעבר */
+  scroll-margin-top: -45vh; scroll-margin-top: -45svh; }
 .usp-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
 .usp-scene { position: absolute; inset: 0; will-change: transform; }
 .usp-wave { position: absolute; overflow: visible; }
@@ -274,7 +281,8 @@
   .who-body h3::after { margin-top: 10px; width: 64px; }
   .who-body p { font-size: 15.5px; line-height: 1.6; }
   /* פרק 2 בטלפון: הקו אנכי בצד ימין, מלמעלה למטה; התחנות ב-1/6, 1/2 ו-5/6 מגובה הקו, והכרטיסים לשמאלו */
-  .usp { height: 260vh; height: 260svh; }
+  .usp { height: 260vh; height: 260svh; margin-top: -124vh; margin-top: -124svh;   /* 100 + 15% של 160 */
+    scroll-margin-top: -40vh; scroll-margin-top: -40svh; }                          /* 25% של 160 */
   .usp-wave-h { display: none; }
   /* גובה מפורש: בלי זה הציור לוקח את היחס המקורי שלו (1:10) ונגמר לפני התחנה השלישית */
   .usp-wave-v { display: block; top: 86px; right: 10px; width: 56px; height: calc(100% - 120px); }
@@ -442,6 +450,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-title .wi, .hero-lead, .hero-cta, .hero-eyebrow, .hero-cue, .hero-waves { animation: none; }
   .hero { height: auto; } .hero-pin { position: relative; }
+  .usp { margin-top: 0; scroll-margin-top: 0; }     /* הפתיח לא מוצמד ולא דוהה — אין חפיפה */
 }
 
 /* ===== הלוגו (ה-Y) בדף הבית ===== */
