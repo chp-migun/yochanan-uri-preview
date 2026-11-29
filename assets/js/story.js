@@ -19,7 +19,17 @@
     /* dir: התחנה האמצעית (מתחת לקו) עולה מלמטה, האחרות יורדות מלמעלה. נקבע פעם אחת, לא בכל פריים */
     const stations = [...usp.querySelectorAll(".usp-st")].map((el) => ({ el, at: +el.dataset.at, icon: el.querySelector(".usp-icon"),
       dir: el.classList.contains("below") ? -1 : 1 }));
-    const dots = [...usp.querySelectorAll(".usp-dot")];
+    /* ה-Y על הקו: el = המיכל (מסתובב), fill = האור שבתוכו (עולה מלמטה), lit = כבר נדלק (טבעת האור יצאה) */
+    const dots = [...usp.querySelectorAll(".usp-dot")].map((el) => ({ el, fill: el.querySelector(".ud-fill b"), lit: false, r: -1 }));
+    const paintDot = (o, r) => {
+      if (Math.abs(r - o.r) < .002) return;
+      o.r = r;
+      o.fill.style.transform = `translateY(${((1 - r) * 101).toFixed(1)}%)`;
+      o.el.style.transform = `perspective(240px) rotateY(${(r * 360).toFixed(1)}deg) scale(${(.86 + r * .14).toFixed(3)})`;
+      /* טבעת האור — פעם אחת כשהוא מתמלא עד הסוף; חוזרת רק אחרי שגללו אחורה וה-Y התרוקן חלקית */
+      if (r > .97 && !o.lit) { o.lit = true; o.el.classList.add("lit"); }
+      else if (r < .5 && o.lit) { o.lit = false; o.el.classList.remove("lit"); }
+    };
     const waves = [...usp.querySelectorAll(".usp-wave")].map((svg) => ({
       svg, paths: [...svg.querySelectorAll(".uw-line, .uw-glow")], geo: svg.querySelector(".uw-line"),
       vb: svg.viewBox.baseVal, len: svg.querySelector(".uw-line").getTotalLength(), screenLen: 0, sw: 0, sh: 0,
@@ -43,7 +53,7 @@
     if (still) {
       /* בלי תנועה: הקו מלא, הכרטיסים במקום */
       waves.forEach((w) => w.paths.forEach((pth) => (pth.style.strokeDasharray = "none")));
-      stations.forEach((s) => (s.el.style.opacity = "1")); dots.forEach((d) => (d.style.transform = "none")); spark.style.opacity = "0";
+      stations.forEach((s) => (s.el.style.opacity = "1")); dots.forEach((d) => { d.fill.style.transform = "none"; d.el.classList.add("lit"); }); spark.style.opacity = "0";
     } else {
       let tx = 0, ty = 0, mx = 0, my = 0, lastP = -1, rest = false;
       const job = YU_FRAME.add({
@@ -85,7 +95,7 @@
               s.el.style.transform = `translate3d(0, calc(var(--by) + ${((1 - r) * 40 * s.dir).toFixed(1)}px), 0) scale(${(.92 + r * .08).toFixed(3)})`;
               /* הסמל מסתובב פנימה, ואחר כך ממשיך להסתובב לאט עם הגלילה */
               s.icon.style.transform = `rotate(${((1 - r) * -140 + p * 60).toFixed(1)}deg)`;
-              dots[i].style.transform = `scale(${r.toFixed(3)})`;
+              paintDot(dots[i], r);
             });
           }
           job.live = Math.abs(tx - mx) > .002 || Math.abs(ty - my) > .002;
@@ -108,7 +118,7 @@
   if (who && !still) {
     const track = who.querySelector(".who-track"), bar = who.querySelector(".who-bar i"), countB = who.querySelector(".who-count b");
     const panels = [...who.querySelectorAll(".who-panel")].map((el) => ({ el, img: el.querySelector(".who-img img"), body: el.querySelector(".who-body"), center: 0 }));
-    let geo = null, x = 0, tx = 0, ty = 0, mx = 0, my = 0, active = -1, lastP = -1;
+    let geo = null, x = 0, tx = 0, ty = 0, mx = 0, my = 0, active = -1, lastP = -1, paintNav = () => {};
     const job = YU_FRAME.add({
       live: false,
       read() {
@@ -142,7 +152,7 @@
           p.body.style.opacity = (1 - Math.min(.72, Math.abs(c) * 2.2)).toFixed(3);
           p.body.style.transform = `translate3d(${(c * 60).toFixed(1)}px, 0, 0)`;
         });
-        if (best !== active) { active = best; countB.textContent = String(best + 1).padStart(2, "0"); }
+        if (best !== active) { active = best; countB.textContent = String(best + 1).padStart(2, "0"); paintNav(); }
         bar.style.transform = `scaleX(${geo.max ? Math.max(.05, x / geo.max).toFixed(4) : 1})`;
         job.live = moving;
       },
@@ -152,6 +162,110 @@
     if (mouse) {
       who.addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; if (!job.live) { job.live = true; YU_FRAME.wake(); } });
       who.addEventListener("pointerleave", () => { tx = ty = 0; job.live = true; YU_FRAME.wake(); });
+    }
+
+    /* ===== גלילה לרוחב (בקשת חיים, 29/11) =====
+       אפשר להזיז את הלוחות גם הצידה: החלקה במשטח המגע, Shift + גלגלת, גרירה בעכבר, החלקה באצבע, חצים במקלדת וכפתורי החצים.
+       כל תנועה הצידה מתורגמת לגלילה של הדף עצמו, ולכן הכל נשאר מסונכרן (המסלול, הפס והמספר),
+       וגלילה רגילה למטה ממשיכה בדיוק מאותה נקודה. פיקסל אחד הצידה = פיקסל אחד של המסלול.
+       "קדימה" = הלוחות הבאים (באתר מימין לשמאל הם משמאל, והמסלול זז ימינה). */
+    who.classList.add("who-x");
+    const A = .06, B = .92;                                     /* אותו טווח כמו ב-x = seg(p, A, B) למעלה */
+    const span = () => { const r = who.getBoundingClientRect(); return { top: r.top + scrollY, run: who.offsetHeight - innerHeight, r }; };
+    const pinned = () => { const r = who.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; };
+    const jump = (y) => scrollTo({ top: y, behavior: "instant" });
+    /* מזיז את המסלול ב-dx פיקסלים (חיובי = קדימה) בלי לצאת מהקטע שבו הוא זז. מחזיר false אם כבר בקצה */
+    const nudge = (dx) => {
+      if (!geo || !geo.max) return false;
+      const s = span(), lo = s.top + A * s.run, hi = s.top + B * s.run;
+      const y = Math.min(hi, Math.max(lo, scrollY + dx * (s.run * (B - A)) / geo.max));
+      if (Math.abs(y - scrollY) < .5) return false;
+      jump(y); return true;
+    };
+    /* המקום בגלילה שבו לוח i נמצא באמצע המסך */
+    const panelY = (i) => {
+      if (!geo || !geo.max) return null;
+      const s = span(), want = Math.min(geo.max, Math.max(0, geo.vw / 2 - geo.base - panels[i].center + geo.left));
+      return s.top + (A + (want / geo.max) * (B - A)) * s.run;
+    };
+    const goPanel = (dir) => {
+      const i = Math.min(panels.length - 1, Math.max(0, Math.max(0, active) + dir)), y = panelY(i);
+      if (y != null) scrollTo({ top: y, behavior: "smooth" });
+    };
+
+    /* 1. משטח מגע ו-Shift + גלגלת. גלילה רגילה למטה לא נוגעים בה */
+    who.addEventListener("wheel", (e) => {
+      if (!pinned()) return;
+      let d;
+      if (e.shiftKey) d = e.deltaX || e.deltaY;                                    /* Shift + גלגלת: למטה = קדימה */
+      else if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2) d = -e.deltaX;      /* משטח מגע: הלוחות זזים עם האצבעות */
+      else return;
+      e.preventDefault();                                     /* גם מונע את מחוות "אחורה" של הדפדפן בזמן ההחלקה */
+      cancelAnimationFrame(glide);
+      nudge(e.deltaMode === 1 ? d * 40 : d);
+    }, { passive: false });
+
+    /* 2. גרירה בעכבר והחלקה באצבע. מתחילה רק אחרי תנועה ברורה הצידה;
+       תנועה למעלה/למטה נשארת גלילה רגילה (בטלפון הדפדפן לוקח אותה בעצמו, כי touch-action: pan-y) */
+    let drag = null, vel = 0, glide = 0;
+    const eatClick = () => {                                  /* הקליק שבסוף גרירה לא פותח את הלוח */
+      const kill = (c) => { c.preventDefault(); c.stopPropagation(); };
+      who.addEventListener("click", kill, { capture: true });
+      setTimeout(() => who.removeEventListener("click", kill, { capture: true }), 80);
+    };
+    who.addEventListener("dragstart", (e) => e.preventDefault());
+    who.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || !pinned() || e.target.closest(".who-nav")) return;
+      cancelAnimationFrame(glide);
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, on: false };
+      vel = 0;
+    });
+    who.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.on) {
+        const ax = Math.abs(e.clientX - drag.x), ay = Math.abs(e.clientY - drag.y);
+        if (ax < 8 && ay < 8) return;
+        if (ay >= ax) { drag = null; return; }
+        drag.on = true; drag.lx = e.clientX; drag.lt = e.timeStamp;
+        who.classList.add("dragging");
+        if (getSelection) getSelection().removeAllRanges();     /* טקסט שהתחיל להיבחר לפני שהבנו שזו גרירה */
+        try { who.setPointerCapture(e.pointerId); } catch (err) { /* אם הדפדפן לא מאפשר — ממשיכים בלי */ }
+        return;
+      }
+      const dx = e.clientX - drag.lx, dt = Math.max(1, e.timeStamp - drag.lt);
+      drag.lx = e.clientX; drag.lt = e.timeStamp;
+      vel = vel * .5 + (dx / dt) * .5;
+      nudge(dx);                                              /* גוררים ימינה — המסלול זז ימינה (קדימה) */
+    });
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const was = drag.on; drag = null;
+      who.classList.remove("dragging");
+      if (!was) return;
+      eatClick();
+      /* אחרי השחרור הלוחות ממשיכים קצת בתנופה ונעצרים בהדרגה */
+      let v = Math.max(-60, Math.min(60, vel * 16));
+      const step = () => { v *= .93; if (Math.abs(v) < .5 || !nudge(v)) return; glide = requestAnimationFrame(step); };
+      glide = requestAnimationFrame(step);
+    };
+    who.addEventListener("pointerup", endDrag);
+    who.addEventListener("pointercancel", endDrag);
+
+    /* 3. חצים במקלדת (כשהפרק על המסך) וכפתורי החצים: לוח שלם בכל פעם */
+    addEventListener("keydown", (e) => {
+      if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || !pinned()) return;
+      if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable], [role=slider]")) return;
+      e.preventDefault();
+      goPanel(e.key === "ArrowLeft" ? 1 : -1);
+    });
+    const nav = who.querySelector(".who-nav");
+    if (nav) {
+      nav.hidden = false;
+      const [prevB, nextB] = [nav.querySelector('[data-dir="-1"]'), nav.querySelector('[data-dir="1"]')];
+      nav.addEventListener("click", (e) => { const b = e.target.closest(".who-arrow"); if (b) goPanel(+b.dataset.dir); });
+      /* בקצוות — החץ שאין לאן ללכת איתו כבוי (מתעדכן רק כשהלוח שבמרכז מתחלף) */
+      paintNav = () => { prevB.disabled = active <= 0; nextB.disabled = active >= panels.length - 1; };
+      paintNav();
     }
   }
 

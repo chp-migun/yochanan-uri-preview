@@ -47,6 +47,17 @@
   /* ===== 1. הנגינה ===== */
   const audio = new Audio(); audio.preload = "none"; audio.src = x.a;
   const t = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  /* Y מסתובב בכפתור מהלחיצה ועד שהשמע באמת מתחיל. העיצוב ב-base.css (.yu-loading): מופיע רק אחרי רבע שנייה,
+     כך שמקצב שמתחיל מהר לא מהבהב. משמש את הנגן הראשי, את הכרטיסים ואת ההשוואה */
+  const busy = (btns, media) => {
+    btns = btns.filter(Boolean);
+    const evs = ["playing", "pause", "error", "emptied"];
+    const done = () => { btns.forEach((b) => b.classList.remove("yu-loading")); evs.forEach((ev) => media.removeEventListener(ev, done)); clearTimeout(tm); };
+    btns.forEach((b) => b.classList.add("yu-loading"));
+    evs.forEach((ev) => media.addEventListener(ev, done));
+    const tm = setTimeout(done, 15000);
+    return done;
+  };
   let job = null, lastCur = -1, seeking = false;
   const sync = () => {
     const on = !audio.paused;
@@ -66,7 +77,8 @@
   const toggle = () => {
     if (audio.paused) {
       deck.classList.add("loading");
-      audio.play().catch(() => { deck.classList.remove("loading"); sync(); });
+      const done = busy([btn, document.querySelector(".pd-dock-play")], audio);
+      audio.play().catch(() => { deck.classList.remove("loading"); done(); sync(); });
     } else audio.pause();
   };
   btn.addEventListener("click", toggle);
@@ -141,7 +153,8 @@
     if (peekCard !== c) { markCard(peekCard, false); peekCard = c; peek.src = c.dataset.a; }
     audio.pause();
     markCard(c, true);
-    peek.play().catch(() => markCard(c, false));
+    const done = busy([b], peek);
+    peek.play().catch(() => { done(); markCard(c, false); });
   });
   peek.addEventListener("ended", () => markCard(peekCard, false));
   peek.addEventListener("error", () => markCard(peekCard, false));
@@ -243,7 +256,8 @@
       if (!B.src) setB();
       muteState();
       A.currentTime = 0; B.currentTime = 0;
-      Promise.all([A.play(), B.play()]).catch(() => {}).finally(paint);
+      const done = busy([playBtn], A);
+      Promise.all([A.play(), B.play()]).catch(done).finally(paint);
       paint();
     };
     const stop = () => { A.pause(); B.pause(); paint(); };

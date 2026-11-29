@@ -214,6 +214,19 @@
       b.setAttribute("aria-label", (on ? "עצירה: " : "נגינה: ") + el.querySelector(".b-beat-name").textContent.trim());
     };
     const t = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+    /* Y מסתובב בכפתורים (בכרטיס ובפס) מהלחיצה ועד שהשמע באמת מתחיל. העיצוב ב-base.css (.yu-loading):
+       רק אחרי רבע שנייה, כך שמקצב שמתחיל מהר לא מהבהב */
+    let unbusy = () => {};
+    const busy = (btns) => {
+      unbusy();
+      btns = btns.filter(Boolean);
+      btns.forEach((b) => b.classList.add("yu-loading"));
+      const evs = ["playing", "pause", "error", "emptied"];
+      const done = () => { btns.forEach((b) => b.classList.remove("yu-loading")); evs.forEach((ev) => audio.removeEventListener(ev, done)); clearTimeout(tm); unbusy = () => {}; };
+      evs.forEach((ev) => audio.addEventListener(ev, done));
+      const tm = setTimeout(done, 15000);
+      unbusy = done;
+    };
     const showBar = () => {
       if (!P.hidden) return;
       P.hidden = false; document.body.classList.add("has-player");
@@ -248,7 +261,8 @@
       if (window.YU_CART) YU_CART.mark(P);
       const fav = $p(".bp-fav"); if (fav) { fav.dataset.fav = x.i; fav.dataset.name = x.n; if (window.YU_FAV) YU_FAV.mark(P); }
       showBar();
-      audio.play().catch(() => { sync(); });
+      busy([cardOf(id) && cardOf(id).querySelector(".b-play"), tgl]);
+      audio.play().catch(() => { unbusy(); sync(); });
       sync();
       if ("mediaSession" in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({ title: x.n, artist: "יוחנן אורי", album: x.f || "ביטים",

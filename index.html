@@ -11,9 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;700&family=Assistant:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=1127a">
+<link rel="stylesheet" href="assets/css/base.css?v=1129h">
+<script src="assets/js/loader.js?v=1129d" async></script>
 <link rel="stylesheet" href="assets/css/site.css?v=1126d">
-<link rel="stylesheet" href="assets/css/home.css?v=1126v">
+<link rel="stylesheet" href="assets/css/home.css?v=1129c">
 </head>
 <body>
 <!-- מסך כניסה קצר: ה-Y נבנה מקווים ואז צוללים לתוכו (פעם אחת בכל ביקור; העיצוב ב-home.css) -->
@@ -138,7 +139,7 @@
           <path class="uw-line" vector-effect="non-scaling-stroke" d="M60,0 C10,150 110,250 60,400 C10,550 110,650 60,800 C10,950 110,1050 60,1200"/>
         </svg>
         <span class="usp-spark"></span>
-        <span class="usp-dot" style="--i:0"></span><span class="usp-dot" style="--i:1"></span><span class="usp-dot" style="--i:2"></span>
+        <span class="usp-dot" style="--i:0"><i class="ud-line"></i><i class="ud-fill"><b></b></i><i class="ud-ring"></i></span><span class="usp-dot" style="--i:1"><i class="ud-line"></i><i class="ud-fill"><b></b></i><i class="ud-ring"></i></span><span class="usp-dot" style="--i:2"><i class="ud-line"></i><i class="ud-fill"><b></b></i><i class="ud-ring"></i></span>
       </div>
       <div class="usp-st" data-at=".1667" style="--i:0">
         <article class="card usp-card">
@@ -174,7 +175,14 @@
     <div class="who-pin">
       <div class="wrap who-head">
         <h2 class="sec-title" id="who-title">למי הסטים <span class="hl">מתאימים?</span></h2>
-        <div class="who-count num" aria-hidden="true"><b>01</b><span>/ 03</span></div>
+        <div class="who-side">
+          <div class="who-count num" aria-hidden="true"><b>01</b><span>/ 03</span></div>
+          <!-- חצים להזזת הלוחות הצידה (story.js מציג אותם; בלי תנועה הם נשארים מוסתרים) -->
+          <div class="who-nav" hidden>
+            <button type="button" class="who-arrow" data-dir="-1" aria-label="הלוח הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="who-arrow" data-dir="1" aria-label="הלוח הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
       </div>
       <div class="who-track">
         <a class="who-panel" href="all-rhythms/">
@@ -508,7 +516,7 @@
 <script src="assets/js/home.js?v=1126d"></script>
 <script src="assets/js/logo-shape.js?v=1126a"></script>
 <script src="assets/js/waves.js?v=1129a"></script>
-<script src="assets/js/story.js?v=1126h"></script>
+<script src="assets/js/story.js?v=1129b"></script>
 <script src="assets/js/reviews.js?v=1126a"></script>
 <script src="assets/js/forms.js?v=1126a"></script>
 </body>

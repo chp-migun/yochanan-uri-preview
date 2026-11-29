@@ -103,9 +103,25 @@
 /* הניצוץ בקצה הקו */
 .usp-spark { position: absolute; top: 0; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; will-change: transform;
   background: radial-gradient(circle, #fff 0 25%, var(--cyan) 45%, transparent 70%); box-shadow: 0 0 24px 8px rgba(86, 250, 255, .55); }
-/* נקודת תחנה על הקו: נדלקת כשהקו מגיע */
-.usp-dot { position: absolute; top: 50%; left: calc(100% - (var(--i) * 33.333% + 16.667%)); width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
-  border: 2px solid var(--cyan); background: var(--bg); box-shadow: 0 0 18px rgba(86, 250, 255, .7); transform: scale(0); }
+/* תחנה על הקו: ה-Y של יוחנן (במקום עיגול).
+   לפני שהניצוץ מגיע — רק קו מתאר דק. כשהוא מגיע: ה-Y מתמלא באור מלמטה למעלה (כמו כוס), מסתובב סיבוב שלם,
+   וטבעת אור יוצאת ממנו פעם אחת (מחלקה lit). גוללים אחורה — הוא מתרוקן ומסתובב חזרה.
+   story.js כותב רק הזזה וסיבוב (transform), כך שזה זול גם בטלפון. */
+.usp-dot { position: absolute; top: 50%; left: calc(100% - (var(--i) * 33.333% + 16.667%)); width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  display: grid; place-items: center; }
+.usp-dot::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(86, 250, 255, .45), transparent);
+  opacity: 0; transition: opacity .5s var(--ease); }
+.usp-dot.lit::before { opacity: 1; }
+.ud-line, .ud-fill { position: absolute; inset: 0; margin: auto; width: 100%; aspect-ratio: 1000 / 941; height: auto; }
+.ud-line { background: url("../img/logo-line.svg") center / contain no-repeat; opacity: .75; }
+.ud-fill { overflow: hidden; -webkit-mask: url("../img/logo.svg") center / contain no-repeat; mask: url("../img/logo.svg") center / contain no-repeat; }
+.ud-fill b { position: absolute; inset: 0; transform: translateY(101%); will-change: transform;
+  background: linear-gradient(0deg, var(--cyan), var(--ice) 60%, #fff); }
+/* פס "פני המים" בראש המילוי */
+.ud-fill b::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #fff; box-shadow: 0 0 6px #fff; }
+.ud-ring { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--cyan); opacity: 0; pointer-events: none; }
+.usp-dot.lit .ud-ring { animation: ud-ring .9s cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes ud-ring { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.6); } }
 /* תחנה: הכרטיס מעל הקו (1 ו-3) או מתחתיו (2) */
 .usp-st { position: absolute; width: min(330px, 28vw); left: calc(100% - (var(--i) * 33.333% + 16.667%)); margin-left: calc(min(330px, 28vw) / -2);
   bottom: calc(50% + 46px); opacity: 0; will-change: transform, opacity; --by: 0px; }
@@ -132,6 +148,21 @@
 .who-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .who-head .sec-title { margin: 0; }
 .who-count { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 20px; }
+/* הזזה הצידה (story.js): חצים ליד המספר, ובעכבר — אפשר לתפוס ולגרור את הלוחות */
+.who-side { flex: none; display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); }
+.who-side .who-count { white-space: nowrap; }
+.who-nav { display: flex; gap: 8px; }
+.who-nav[hidden] { display: none; }
+.who-arrow { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: var(--ice);
+  transition: background-color .25s var(--ease), border-color .25s var(--ease), opacity .25s var(--ease), transform .25s var(--ease); }
+.who-arrow svg { width: 20px; height: 20px; }
+.who-arrow:hover { background: rgba(86, 250, 255, .1); border-color: rgba(86, 250, 255, .45); }
+.who-arrow:active { transform: scale(.94); }
+.who-arrow:disabled { opacity: .3; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .who-x .who-track { cursor: grab; } }
+.who.dragging .who-track { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.who-x .who-pin { touch-action: pan-y; }        /* בטלפון: החלקה למעלה/למטה = גלילה רגילה; הצידה = הלוחות */
+.who-track img { -webkit-user-drag: none; user-select: none; }
 .who-count b { font-size: clamp(44px, 5vw, 70px); line-height: 1; color: var(--ice); text-shadow: 0 0 30px rgba(86,250,255,.35); }
 /* המסלול: הלוח הראשון מיושר לקצה התוכן, והאחרים נכנסים משמאל */
 .who-track { display: flex; gap: clamp(16px, 2vw, 28px); width: max-content; padding-inline: max(16px, (100vw - 1200px) / 2); will-change: transform; }
@@ -234,6 +265,8 @@
   .who-pin { padding: 70px 0 20px; gap: 14px; }
   .who-head .sec-title { font-size: 30px; }
   .who-count b { font-size: 36px; }
+  .who-side { flex-direction: column; align-items: flex-end; gap: 6px; }
+  .who-arrow { width: 38px; height: 38px; } .who-arrow svg { width: 17px; height: 17px; }
   .who-panel { grid-template-columns: 1fr; grid-template-rows: 38% 1fr; width: 84vw; height: min(66vh, 600px); min-height: 440px; }
   .who-img::after { background: linear-gradient(180deg, transparent 50%, rgba(4, 6, 15, .9)); }
   .who-body { justify-content: flex-start; gap: 8px; padding: 16px 18px 18px; }
@@ -245,7 +278,7 @@
   .usp-wave-h { display: none; }
   /* גובה מפורש: בלי זה הציור לוקח את היחס המקורי שלו (1:10) ונגמר לפני התחנה השלישית */
   .usp-wave-v { display: block; top: 86px; right: 10px; width: 56px; height: calc(100% - 120px); }
-  .usp-dot { left: auto; right: 38px; top: calc(86px + (100% - 120px) * (var(--i) * .3333 + .1667)); margin: -9px -9px 0 0; width: 18px; height: 18px; }
+  .usp-dot { left: auto; right: 38px; top: calc(86px + (100% - 120px) * (var(--i) * .3333 + .1667)); margin: -16px -16px 0 0; width: 32px; height: 32px; }
   /* --by: הכרטיס ממורכז אנכית על התחנה; story.js משלב את זה בהזזה שהוא כותב */
   .usp-st, .usp-st.below { right: 72px; left: 14px; width: auto; margin: 0; bottom: auto; --by: -50%;
     top: calc(86px + (100% - 120px) * (var(--i) * .3333 + .1667)); }

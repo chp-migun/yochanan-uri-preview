@@ -408,7 +408,9 @@ html.yc-lock { overflow: hidden; scrollbar-gutter: stable; }
 /* זכוכית: השתקפות אלכסונית חלשה מעל המסך */
 .b-screen::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
   background: linear-gradient(115deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02) 28%, transparent 42%); }
-.b-screen-wait { position: absolute; inset: 0; display: flex; gap: 12px; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; transition: opacity .4s; }
+.b-screen-wait { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; transition: opacity .4s; }
+.b-screen-wait .yu-spin { font-size: 46px; filter: drop-shadow(0 0 12px rgba(86, 250, 255, .4)); }   /* ה-Y המסתובב עד שהסימולטור מוכן */
+.yu-loaded .b-screen-wait .yu-spin { animation: none; }
 .yu-loaded .b-screen-wait { opacity: 0; visibility: hidden; }
 .b-bezel #yu-inline-simulator iframe { display: block; width: 100%; height: 850px; border: 0; background: #000; visibility: visible; opacity: 0; transition: opacity .5s; }
 .b-bezel #yu-inline-simulator.yu-loaded iframe { opacity: 1; }
