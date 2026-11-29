@@ -503,40 +503,11 @@
 .no-intro .yu-intro { display: none; }
 @media (prefers-reduced-motion: reduce) { .yu-intro { display: none; } }
 
-/* ===== דף הבית מנגן — אבן 1: "שמע מקצב" בפתיח (play.js) =====
-   כפתור עגול עם שם המקצב לידו, "הבא", ופס התקדמות דק בתחתית. בזמן נגינה המסגרת נדלקת. */
-.h-play {
-  position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; min-height: 64px;
-  padding: 8px 8px 8px 20px; border-radius: 999px; border: 1px solid var(--line); background: rgba(6, 10, 31, .6);
-  overflow: hidden; text-align: start; animation: rise 1s var(--ease) 1s both;
-  transition: border-color .4s var(--ease), box-shadow .4s var(--ease);
-}
-.h-play.playing { border-color: rgba(86, 250, 255, .5); box-shadow: 0 0 26px rgba(86, 250, 255, .18); }
-.h-play-btn {
-  flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; position: relative;
-  background: linear-gradient(140deg, var(--cyan), var(--ice)); color: #021018; box-shadow: 0 0 22px rgba(86, 250, 255, .3);
-  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
-}
-.h-play-btn:hover { transform: scale(1.07); box-shadow: 0 0 30px rgba(86, 250, 255, .5); }
-.h-play-btn svg, .h-mini-btn svg { width: 22px; height: 22px; }
-.h-play .i-pause, .h-play.playing .i-play, .h-mini .i-pause, .h-mini.playing .i-play { display: none; }
-.h-play.playing .i-pause, .h-mini.playing .i-pause { display: block; }
-.h-play-txt { display: grid; gap: 2px; min-width: 0; }
-.h-play-k { font: 600 17px/1.3 var(--head); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.h-play-n { color: #fff; text-decoration: underline; text-decoration-color: rgba(181, 252, 254, .35); text-underline-offset: 4px; }
-.h-play-n:hover { color: var(--ice); text-decoration-color: var(--ice); }
-.h-play-m { font-size: 13px; color: var(--muted); white-space: nowrap; }
-.h-play-next {
-  display: none; flex: none; align-items: center; gap: 6px; height: 40px; padding: 0 16px; margin-inline-start: 4px;
-  border-radius: 999px; border: 1px solid var(--line); background: rgba(181, 252, 254, .04); color: var(--ice); font-size: 15px;
-  transition: background .3s var(--ease), border-color .3s var(--ease);
-}
-.h-play.ready .h-play-next { display: inline-flex; }
-.h-play-next:hover { background: rgba(181, 252, 254, .1); border-color: rgba(181, 252, 254, .4); }
-.h-play-bar { position: absolute; inset: auto 22px 0; height: 2px; background: rgba(181, 252, 254, .08); pointer-events: none; }
-.h-play-bar b { display: block; height: 100%; background: linear-gradient(90deg, var(--violet), var(--cyan)); transform-origin: left; transform: scaleX(0); }
-
-/* הנגן הקטן בפינה — מופיע כשהפתיח מאחור והמקצב ממשיך */
+/* ===== דף הבית מנגן: הנגן הקטן בפינה (play.js) =====
+   מופיע רק בזמן טעימה מקוביית סט, כשגוללים והשורה כבר לא על המסך. (כפתור "שמע מקצב" שהיה בפתיח הוסר ב-29/11) */
+.h-mini-btn svg { width: 22px; height: 22px; }
+.h-mini .i-pause, .h-mini.playing .i-play { display: none; }
+.h-mini.playing .i-pause { display: block; }
 .h-mini {
   position: fixed; z-index: 44; inset-inline-end: 16px; bottom: max(16px, env(safe-area-inset-bottom));   /* בצד שמאל — בטלפון הגל של "היתרונות" עובר בצד ימין */
   display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px;
@@ -554,13 +525,5 @@
   flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; position: relative;
   background: linear-gradient(140deg, var(--cyan), var(--ice)); color: #021018;
 }
-@media (max-width: 700px) {
-  .h-play { display: flex; width: 100%; padding-inline-end: 6px; }
-  .h-play-next { margin-inline-start: auto; padding: 0 12px; }
-  .h-play-k { font-size: 16px; }
-  .h-mini-n { max-width: 110px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .h-play { animation: none; }
-  .h-mini.playing .yu-y { animation: none; }
-}
+@media (max-width: 700px) { .h-mini-n { max-width: 110px; } }
+@media (prefers-reduced-motion: reduce) { .h-mini.playing .yu-y { animation: none; } }

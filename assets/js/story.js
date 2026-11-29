@@ -155,7 +155,8 @@
            קפיצה גדולה בבת אחת (קישור לעוגן, חזרה לדף) — לא גלילה של אדם, ולא דוחפת */
         let dy = y - lastY; lastY = y;
         if (Math.abs(dy) > 300) dy = 0;
-        boost = Math.max(-1400, Math.min(1400, boost + dy * 9)) * Math.pow(.06, dt);
+        /* 29/11: חיים — "בגלילה רצים מהר מדי". היה dy*9 עד 1400 (שיא של כ-670 פיקסלים בשנייה) */
+        boost = Math.max(-150, Math.min(150, boost + dy * 2)) * Math.pow(.06, dt);
         rows.forEach((r) => {
           /* בזמן טעימה מסט (play.js מסמן .is-tasting) — השורה עומדת, כדי שהקובייה לא תברח */
           const want = r.row.classList.contains("is-tasting") ? 0 : r.holdT;
