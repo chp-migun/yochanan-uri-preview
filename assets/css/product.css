@@ -166,6 +166,62 @@
   .pd-next { justify-content: flex-end; }
 }
 
+/* ===== מחוץ לקופסה, אבן 3: השוואה זה מול זה ===== */
+.pd-ab { padding: clamp(50px, 7vw, 100px) 0 0; }
+.ab { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 18px clamp(16px, 3vw, 36px); padding: clamp(18px, 2.6vw, 30px); border-radius: 28px;
+  border: 1px solid rgba(181, 252, 254, .2); background: linear-gradient(90deg, rgba(86, 250, 255, .07), rgba(5, 9, 28, .7) 35%, rgba(5, 9, 28, .7) 65%, rgba(167, 139, 250, .08)); }
+.ab-side { display: grid; gap: 6px; justify-items: start; min-width: 0; padding: 16px 18px; border-radius: 20px; border: 1px solid var(--line); background: rgba(2, 4, 16, .6);
+  transition: border-color .35s var(--ease), box-shadow .35s var(--ease), opacity .35s var(--ease); opacity: .62; }
+.ab-side.is-on { opacity: 1; }
+.ab-a.is-on { border-color: rgba(86, 250, 255, .7); box-shadow: 0 0 0 1px rgba(86, 250, 255, .25), 0 0 34px rgba(86, 250, 255, .14); }
+.ab-b.is-on { border-color: rgba(167, 139, 250, .8); box-shadow: 0 0 0 1px rgba(167, 139, 250, .3), 0 0 34px rgba(167, 139, 250, .16); }
+.ab-tag { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font: 700 16px/1 var(--num); color: #021018; background: var(--cyan); }
+.ab-b .ab-tag { background: #a78bfa; }
+.ab-side b { font: 700 clamp(19px, 2vw, 24px)/1.15 var(--num); color: #fff; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ab-side small { font-size: 14px; color: var(--muted); }
+.ab-pick-l { width: 100%; }
+.ab-pick { width: 100%; height: 44px; padding: 0 12px 0 34px; border-radius: 12px; border: 1px solid var(--line); background: #0a0f26; color: #fff; font: 700 16px var(--num); cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 16px; background-position: left 12px center; }
+.ab-pick optgroup, .ab-pick option { background: #0a0f26; color: #fff; }
+.ab-b-link { font-size: 14px; color: #d9ccff; text-decoration: none; }
+.ab-b-link:hover { text-decoration: underline; }
+.ab-mid { display: grid; justify-items: center; gap: 12px; }
+.ab-play { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; border: 0; cursor: pointer; color: #021018;
+  background: linear-gradient(140deg, var(--cyan), #a78bfa); box-shadow: 0 0 40px rgba(130, 200, 255, .35); transition: transform .3s var(--ease); }
+.ab-play:hover { transform: scale(1.05); }
+.ab-play svg { width: 32px; height: 32px; }
+.ab-play .i-pause, .ab.playing .ab-play .i-play { display: none; }
+.ab.playing .ab-play .i-pause { display: block; }
+/* המתג: A מימין ו-B משמאל — כמו הכרטיסים שלידו (והחצים במקלדת) */
+.ab-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 112px; height: 44px; padding: 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: #c9d4e6; }
+.ab-switch .num { position: relative; z-index: 1; display: grid; place-items: center; font: 700 17px/1 var(--num); transition: color .3s var(--ease); }
+.ab-knob { position: absolute; top: 3px; right: 3px; width: calc(50% - 3px); height: calc(100% - 6px); border-radius: 999px; background: var(--cyan); transition: transform .3s var(--ease), background-color .3s var(--ease); }
+.ab-sa { color: #021018; }
+.ab.on-b .ab-knob { transform: translateX(-100%); background: #a78bfa; }
+.ab.on-b .ab-sa { color: #c9d4e6; }
+.ab.on-b .ab-sb { color: #021018; }
+/* צורת הגל של מי שנשמע, ומילוי לפי ההתקדמות (אותה שיטה כמו בעמדת הנגינה: שתי הזזות הפוכות) */
+.ab-wave { grid-column: 1 / -1; position: relative; height: 64px; overflow: hidden; border-radius: 10px; }
+.ab-w { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ab-w path { fill: none; stroke-linecap: round; stroke-width: 2.6; vector-effect: non-scaling-stroke; }
+.ab-w-base path { stroke: rgba(181, 252, 254, .18); }
+.ab-w-fill path { stroke: var(--cyan); }
+.ab.on-b .ab-w-fill path { stroke: #a78bfa; }
+.ab-clip, .ab-clip-in { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+.ab-clip { transform: translateX(-100%); }
+.ab-clip-in { transform: translateX(100%); }
+.ab-note { grid-column: 1 / -1; margin: -6px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+/* בטלפון: A, אחריו הכפתורים, ואחריו B — אחד מתחת לשני, כדי ששם המקצב לא ייחתך */
+@media (max-width: 700px) {
+  .ab { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ab-mid { grid-auto-flow: column; align-items: center; justify-content: center; gap: 18px; }
+  .ab-side { padding: 12px; }
+  .ab-play { width: 64px; height: 64px; }
+  .ab-w path { stroke-width: 1.8; }
+}
+
 /* ===== אבן 4: שיתוף ===== */
 .pd-share { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; animation: rise 1s var(--ease) .32s both; }
 .pd-share-l { font-size: 14px; color: var(--muted); margin-inline-end: 4px; }

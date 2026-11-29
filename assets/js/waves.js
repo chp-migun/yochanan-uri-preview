@@ -10,7 +10,9 @@
   if (!cv) return;
   const ctx = cv.getContext("2d", { alpha: true });
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const state = { zoom: 1, px: 0, py: 0, hot: 0, hidden: false };
+  /* enT — "עוצמת המוזיקה" שהדף מבקש (0..1). בדף המקצב product.js כותב אותה בזמן נגינה, מצורת הגל האמיתית של המקצב.
+     en — העוצמה בפועל, שמתקרבת אליה ברכות. בעוצמה גבוהה הקווים מתנודדים חזק יותר ומאירים, וה-Y נדלק. 0 — כרגיל */
+  const state = { zoom: 1, px: 0, py: 0, hot: 0, hidden: false, en: 0, enT: 0 };
   window.YU_WAVES = { state };
 
   /* שלוש רצועות. לכל רצועה שני קצוות; כל קצה = 4 נקודות שליטה [x,y] (0..1 ביחס לשטח, מותר לצאת מחוץ לו).
@@ -98,7 +100,7 @@
   }
   function logoEdge(t, z, cx, cy) {
     const sc = logoAt(t, z, cx, cy);
-    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = .4;
+    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, .4 + state.en * .55);
     ctx.strokeStyle = "#56faff"; ctx.lineWidth = Math.max(1, dpr * .9) / sc;   /* קו מתאר דק בתכלת של המותג */
     ctx.stroke(logo.p);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -107,7 +109,9 @@
   let t0 = performance.now(), slow = 0, frames = 0;
   function draw(now) {
     const t = still ? 2 : (now - t0) / 1000;
-    const z = state.zoom, cx = W * .5, cy = H * .46;
+    /* עלייה מהירה (המכה) וירידה איטית יותר — כמו מד עוצמה */
+    const en = state.en += (state.enT - state.en) * (state.enT > state.en ? .45 : .12);
+    const z = state.zoom * (1 + en * .025), cx = W * .5, cy = H * .46;
     const mx = state.px * dpr, my = state.py * dpr, hot = state.hot, R = 150 * dpr, R2 = R * R, push = 46 * dpr * hot;
     ctx.clearRect(0, 0, W, H);
     if (logo) logoFill(t, z, cx, cy);
@@ -115,12 +119,12 @@
     ctx.lineWidth = Math.max(1, dpr * .9);
     for (let r = 0; r < RIB.length; r++) {
       const rb = RIB[r], tt = t * rb.sp;
-      edge(A, rb.e[0], rb.a, tt, rb.ph); edge(B, rb.e[1], rb.a, tt, rb.ph + .8);
+      edge(A, rb.e[0], rb.a * (1 + en * 1.3), tt, rb.ph); edge(B, rb.e[1], rb.a * (1 + en * 1.3), tt, rb.ph + .8);
       ctx.strokeStyle = grads[r];
       for (let g = 0; g < GROUPS; g++) {
       /* קבוצה g = כל קו רביעי; הבהירות לפי המרחק מאמצע הסרט (הקצוות בהירים יותר) */
       const mid = Math.abs(((g + .5) / GROUPS) * 2 - 1);
-      const al = rb.al * (.45 + .55 * mid);
+      const al = Math.min(1, rb.al * (.45 + .55 * mid) * (1 + en * .8));
       ctx.globalAlpha = al;
       ctx.beginPath();
       for (let k = g; k < N; k += GROUPS) {

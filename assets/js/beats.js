@@ -39,7 +39,11 @@
     const emptyText = empty.querySelector("p"), favBtn = document.querySelector(".b-favs"), favNum = favBtn && favBtn.querySelector(".num");
     /* "המועדפים שלי": מסנן את הרשימה למקצבים השמורים בלבד */
     const setFav = (on) => { pick.fav = on; if (favBtn) favBtn.setAttribute("aria-pressed", String(on)); };
-    const pick = { g: new Set(), f: new Set(), fav: false };      /* fav — רק המועדפים */
+    const pick = { g: new Set(), f: new Set(), fav: false, tempo: 0 };      /* fav — רק המועדפים; tempo — הקצב שהוקש (tap.js), 0 = בלי */
+    /* כמה רחוק המקצב מהקצב שהוקש. מי שמקיש בחצי קצב או בכפול (נפוץ מאוד) — עדיין מוצא: בודקים גם פי 2 וחצי */
+    const TEMPO_NEAR = 6;
+    /* התאמה בחצי או בכפול מקבלת "קנס" קטן, כדי שקצב זהה יופיע לפניה ברשימה */
+    const tempoDist = (b) => !b || !pick.tempo ? 999 : Math.min(Math.abs(b - pick.tempo), Math.abs(b - pick.tempo * 2) + 2, Math.abs(b - pick.tempo / 2) + 2);
     let list = ALL, shown = 0;
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const nis = (n) => (Math.round(n * 100) / 100).toLocaleString("en-US") + " ₪";
@@ -84,6 +88,7 @@
         <div class="b-beat-foot">
           <button type="button" class="b-fav" data-fav="${x.i}" data-name="${esc(x.n)}" aria-pressed="false" aria-label="שמירה במועדפים: ${esc(x.n)}">${I.heart}</button>
           <a class="b-dl" href="${esc(x.a)}" download target="_blank" rel="noopener" aria-label="הורדת קובץ ההאזנה של ${esc(x.n)}">${I.dl}</a>
+          ${window.YU_SET && x.f ? YU_SET.button(x) : ""}
           <button type="button" class="btn btn-main b-buy" data-add="${x.i}" data-url="${esc(x.u)}">${I.cart}<span class="lbl">הוספה לסל</span></button>
         </div>
       </article>`;
@@ -97,6 +102,7 @@
       if (window.YU_MOTION) YU_MOTION.init(tmp);
       if (window.YU_CART) YU_CART.mark(tmp);                  /* מקצבים שכבר בסל — "בסל" */
       if (window.YU_FAV) YU_FAV.mark(tmp);                    /* ומקצבים שמורים — לב מלא */
+      if (window.YU_SET) YU_SET.mark(tmp);                    /* ומקצבים שבסט האישי (set.js) */
       tmp.querySelectorAll(".b-beat").forEach((el) => { if (anim) el.classList.add("b-anim"); if (+el.dataset.i === nowId) mark(el, true); });
       box.append(...tmp.children);
       shown += BATCH;
@@ -119,9 +125,12 @@
       list = ALL.filter((x) => (!s || x.low.includes(s))
         && (!pick.g.size || x.g.some((g) => pick.g.has(g)))
         && (!pick.f.size || pick.f.has(x.f))
-        && (!pick.fav || (window.YU_FAV && YU_FAV.has(x.i))));
+        && (!pick.fav || (window.YU_FAV && YU_FAV.has(x.i)))
+        && (!pick.tempo || tempoDist(x.b) <= TEMPO_NEAR));
       const o = sort.value;
-      if (o === "bpm-up") list = [...list].sort((a, b) => (a.b || 999) - (b.b || 999) || a.k - b.k);
+      /* לפי קצב שהוקש: הקרובים ביותר ראשונים (אלא אם נבחר מיון אחר) */
+      if (pick.tempo && !o) list = [...list].sort((a, b) => tempoDist(a.b) - tempoDist(b.b) || a.k - b.k);
+      else if (o === "bpm-up") list = [...list].sort((a, b) => (a.b || 999) - (b.b || 999) || a.k - b.k);
       else if (o === "bpm-down") list = [...list].sort((a, b) => (b.b || 0) - (a.b || 0) || a.k - b.k);
       else if (o === "name") list = [...list].sort((a, b) => a.n.localeCompare(b.n, "en", { numeric: true }));
       box.textContent = ""; shown = 0;
@@ -130,6 +139,7 @@
       /* כשמציגים רק מועדפים ועוד אין כאלה — הסבר איך שומרים, במקום "לא נמצאו" */
       emptyText.textContent = pick.fav && !(window.YU_FAV && YU_FAV.count) && !s && !pick.g.size && !pick.f.size
         ? "עוד לא שמרת מקצבים. לחיצה על הלב בכרטיס של מקצב שומרת אותו כאן."
+        : pick.tempo ? `לא נמצא מקצב קרוב לקצב ${pick.tempo} BPM${s || pick.g.size || pick.f.size || pick.fav ? " עם הסינון הזה" : ""}. אפשר להקיש שוב.`
         : "לא נמצאו מקצבים שמתאימים לסינון.";
       renderMore(true);
       fill(++fillToken);
@@ -154,6 +164,7 @@
     });
     document.querySelector(".b-clear").addEventListener("click", () => {
       pick.g.clear(); pick.f.clear(); q.value = ""; sort.value = ""; setFav(false);
+      if (pick.tempo) { pick.tempo = 0; document.dispatchEvent(new CustomEvent("yu:tempo-cleared")); }
       document.querySelectorAll(".b-chip[aria-pressed=true]").forEach((c) => c.setAttribute("aria-pressed", "false"));
       apply();
     });
@@ -293,7 +304,11 @@
       ms.setActionHandler("previoustrack", () => step(-1));
     }
     /* מצטרף למה שהוגדר למעלה בשביל הסימולטור (folders, showFolder). "now" — תמיד המקצב שמתנגן ברגע זה */
-    Object.assign(window.YU_BEATS, { all: ALL, audio, apply, play, step, close });
+    Object.assign(window.YU_BEATS, { all: ALL, audio, apply, play, step, close,
+      /* "הקש את הקצב" (tap.js): קצב → הרשימה מסוננת וממוינת לפי הקרבה אליו; 0 — מבטל. מחזיר כמה נמצאו */
+      setTempo(bpm) { pick.tempo = Math.round(bpm) || 0; apply(); return list.length; },
+      get tempo() { return pick.tempo; },
+    });
     Object.defineProperty(window.YU_BEATS, "now", { get: () => nowId });
 
     apply();

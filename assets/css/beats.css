@@ -503,3 +503,118 @@ html.yc-lock { overflow: hidden; scrollbar-gutter: stable; }
   .i-heart, .b-fav, .b-favs { transition: none; }
   .yf-pop .i-heart, .yf-err { animation: none; }
 }
+
+/* פס יצירת הקשר הצף (yu-rail, בצד, עד 70 פיקסלים מהקצה) עלה על סרגל הכלים ועל הכרטיסים במסכים של 1020–1360: משאירים לו מקום
+   (כמו בדף המקצב). ושדה החיפוש מוותר על קצת רוחב, כדי שהמונה לא יידחס לשתי שורות */
+/* (רק בחלקים הרחבים — הפתיח ממורכז, והזזה שלו הייתה מוציאה אותו מהאמצע) */
+@media (min-width: 1021px) { .page-beats :is(.b-sets, .b-sim, .b-list) > .wrap { padding-inline-end: max(0px, calc(96px - (100vw - min(1200px, 100vw - 32px)) / 2)); } }
+.b-search { flex-basis: 200px; }
+
+/* ===== "הקש את הקצב" (tap.js) — תוכנית-מחוץ-לקופסה.md, אבן 1 ===== */
+.b-tap-open { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: var(--text); font: 600 15px var(--body);
+  transition: border-color .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease); }
+.b-tap-open svg { width: 18px; height: 18px; color: var(--cyan); }
+.b-tap-open:hover { border-color: rgba(86, 250, 255, .5); }
+.b-tap-open[aria-expanded="true"] { background: rgba(86, 250, 255, .12); border-color: rgba(86, 250, 255, .6); color: var(--ice); }
+
+.b-tap { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); margin: -6px 0 22px; padding: clamp(18px, 2.4vw, 28px); border-radius: 26px;
+  border: 1px solid rgba(181, 252, 254, .22); background: radial-gradient(120% 120% at 85% 50%, rgba(86, 250, 255, .1), transparent 60%), #050a1f;
+  animation: b-in .45s var(--ease) both; }
+.b-tap[hidden] { display: none; }
+/* העיגול: אזור הקשה גדול. touch-action: manipulation — בלי השהיה של "הקשה כפולה להגדלה" בטלפון */
+.b-tap-pad { position: relative; flex: none; display: grid; place-content: center; justify-items: center; width: clamp(128px, 16vw, 168px); aspect-ratio: 1; border-radius: 50%; cursor: pointer;
+  border: 0; color: #021018; background: linear-gradient(140deg, var(--cyan), var(--ice)); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 0 0 10px rgba(86, 250, 255, .08), 0 0 50px rgba(86, 250, 255, .4); }
+.b-tap-ring { position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--cyan); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+/* אחרי שנמצא קצב — הטבעת פועמת בקצב הזה (--t) שמונה פעמים ונעצרת. פעימה בלי סוף הוסיפה עבודה בכל פריים, גם בגלילה ברשימה.
+   (וגם נעצרת בזמן גלילה: data-deco) */
+.b-tap.found .b-tap-ring { animation: b-tap-beat calc(60s / var(--t, 120)) ease-out 8; }
+@keyframes b-tap-beat { 0% { transform: scale(1); opacity: .9; } 80%, 100% { transform: scale(1.32); opacity: 0; } }
+.b-tap-bpm { font: 700 clamp(38px, 5vw, 52px)/1 var(--num); letter-spacing: -.02em; }
+.b-tap-unit { font: 600 13px/1 var(--num); letter-spacing: .16em; opacity: .7; margin-top: 4px; }
+.b-tap-side { display: grid; gap: 8px; min-width: 0; }
+.b-tap-title { margin: 0; font: 700 clamp(20px, 2vw, 26px)/1.2 var(--head); color: #fff; }
+.b-tap-hint { margin: 0; font-size: 15px; color: #aebad0; max-width: 560px; }
+.b-tap-result { margin: 2px 0 0; min-height: 1.4em; font-size: 17px; font-weight: 600; color: var(--ice); }
+.b-tap-act { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 4px; }
+.b-tap-act .btn { --h: 44px; padding: 0 18px; font-size: 15px; }
+.b-tap-close { border: 0; background: none; color: #9aa6bd; font: 600 14px var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.b-tap-close:hover { color: var(--ice); }
+@media (max-width: 600px) {
+  .b-tap-open { height: 44px; padding: 0 14px; font-size: 14px; }
+  .b-tap { flex-direction: column; text-align: center; }
+  .b-tap-side { justify-items: center; }
+  .b-tap-act { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .b-tap { animation: none; } .b-tap.found .b-tap-ring { animation: none; opacity: .6; } }
+
+/* ===== הסט האישי (set.js) — תוכנית-מחוץ-לקופסה.md, אבן 2 ===== */
+/* הכפתור "לסט" בכרטיס: כמו כפתור ההורדה; כשהמקצב בסט — מודגש, עם סימן ✓ */
+.b-setb { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; color: #c9d4e6; cursor: pointer;
+  transition: border-color .3s var(--ease), color .3s var(--ease), background-color .3s var(--ease); }
+.b-setb svg { width: 21px; height: 21px; }
+.b-setb:hover { border-color: rgba(181, 252, 254, .45); color: var(--ice); }
+.b-setb .i-set-in, .b-setb.in-set .i-set { display: none; }
+.b-setb.in-set .i-set-in { display: block; }
+.b-setb.in-set { border-color: rgba(167, 139, 250, .7); background: rgba(167, 139, 250, .14); color: #d9ccff; }
+.pd-act .b-setb { width: 52px; height: 52px; }
+
+/* "הסט שלי": בפינה הימנית למטה. מעל הנגן הצף (ביטים) ומעל פס הקנייה (דף מקצב) כשהם פתוחים */
+.ys { position: fixed; z-index: 46; inset-inline-start: 16px; bottom: max(16px, env(safe-area-inset-bottom)); display: grid; justify-items: start; gap: 10px; transition: bottom .45s var(--ease); --p: 0; }
+.ys[hidden] { display: none; }
+body.has-player .ys { bottom: 112px; }
+body.has-dock .ys { bottom: 92px; }
+.ys-pill { display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; cursor: pointer; color: var(--text);
+  border: 1px solid rgba(167, 139, 250, .45); background: rgba(8, 9, 30, .96); box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
+.ys-pill:hover { border-color: rgba(167, 139, 250, .8); }
+.ys-ring { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+.ys-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ys-ring circle { fill: none; stroke-width: 3.5; }
+.ys-ring-bg { stroke: rgba(167, 139, 250, .2); }
+/* העיגול מתמלא לפי הסכום (--p, מ-0 עד 1) */
+.ys-ring-fg { stroke: #a78bfa; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p) * 100); transition: stroke-dashoffset .6s var(--ease), stroke .4s; }
+.ys.full .ys-ring-fg { stroke: var(--cyan); }
+.ys-count { font: 700 16px/1 var(--num); }
+.ys-pill-t { display: grid; text-align: start; }
+.ys-pill-t b { font-size: 15px; }
+.ys-pill-t small { font-size: 13px; color: var(--muted); }
+.ys.full .ys-pill-t small { color: var(--cyan); }
+
+.ys-panel { width: min(380px, calc(100vw - 32px)); max-height: min(70vh, 620px); display: grid; grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto; gap: 10px; padding: 16px 18px 18px; border-radius: 22px;
+  border: 1px solid rgba(167, 139, 250, .4); background: #080a20; box-shadow: 0 24px 70px rgba(0, 0, 0, .6); animation: b-in .3s var(--ease) both; }
+.ys-panel[hidden] { display: none; }
+.ys-head { display: flex; align-items: center; justify-content: space-between; }
+.ys-head b { font: 700 19px/1.2 var(--head); }
+.ys-x { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: none; color: #c9d4e6; cursor: pointer; }
+.ys-x svg { width: 18px; height: 18px; }
+.ys-rule { margin: 0; font-size: 14px; color: #aebad0; }
+.ys-meter { position: relative; height: 8px; border-radius: 99px; background: rgba(167, 139, 250, .16); overflow: hidden; }
+.ys-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #a78bfa, var(--cyan)); transform-origin: right; transform: scaleX(var(--p)); transition: transform .6s var(--ease); }
+.ys-state { margin: 0; font-size: 14px; font-weight: 600; color: #d9ccff; min-height: 1.3em; }
+.ys.full .ys-state { color: var(--cyan); }
+.ys-list { margin: 0; padding: 0; list-style: none; overflow-y: auto; display: grid; gap: 6px; align-content: start; overscroll-behavior: contain; }
+.ys-list li { display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto auto; align-items: center; column-gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .03); }
+.ys-list a { font: 600 15px/1.2 var(--num); color: #fff; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ys-list a:hover { color: var(--ice); }
+.ys-list small { grid-column: 1; font-size: 12px; color: var(--muted); }
+.ys-list .num { grid-row: 1 / span 2; grid-column: 2; font-size: 14px; color: var(--ice); }
+.ys-rm { grid-row: 1 / span 2; grid-column: 3; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 0; background: none; color: #8f9bb3; cursor: pointer; }
+.ys-rm:hover { color: #ffb1c8; background: rgba(255, 77, 141, .1); }
+.ys-rm svg { width: 16px; height: 16px; }
+.ys-sum { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.ys-sum b { font-size: 18px; color: #fff; }
+.ys-act { display: grid; gap: 8px; }
+.ys-act .btn { --h: 48px; font-size: 16px; gap: 8px; justify-content: center; }
+.ys-wa svg { width: 20px; height: 20px; }
+.ys-clear { justify-self: center; border: 0; background: none; color: #9aa6bd; font: 600 14px var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .ys { inset-inline: 8px; justify-items: stretch; pointer-events: none; }
+  .ys > * { pointer-events: auto; }
+  /* בטלפון רק העיגול עם המספר, כדי לא להסתיר את הכפתורים של הכרטיסים מתחת */
+  .ys-pill { justify-self: start; padding: 5px; }
+  .ys-pill-t { display: none; }
+  .ys-ring { width: 46px; height: 46px; }
+  .ys-panel { width: auto; max-height: 72vh; }
+}
+@media (prefers-reduced-motion: reduce) { .ys, .ys-ring-fg, .ys-fill { transition: none; } .ys-panel { animation: none; } }

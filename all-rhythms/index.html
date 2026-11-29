@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../assets/css/base.css?v=1127a">
 <link rel="stylesheet" href="../assets/css/site.css?v=1126d">
 <link rel="stylesheet" href="../assets/css/home.css?v=1126v">
-<link rel="stylesheet" href="../assets/css/beats.css?v=1127m">
+<link rel="stylesheet" href="../assets/css/beats.css?v=1128f">
 </head>
 <body class="page-beats">
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -231,10 +231,23 @@
             </select></label>
           <!-- המועדפים (fav.js): לחיצה מציגה רק את המקצבים השמורים; המספר מתעדכן עם כל לב -->
           <button type="button" class="b-favs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>המועדפים שלי <span class="num">0</span></button>
+          <!-- "הקש את הקצב" (tap.js): פותח את לוח ההקשה שמתחת לסרגל -->
+          <button type="button" class="b-tap-open" aria-expanded="false" aria-controls="b-tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-9"/><path d="M8 17h8"/></svg>מצא לפי קצב</button>
           <span class="b-count" role="status" aria-live="polite"></span>
         </div>
         <div class="b-chips" aria-label="סינון לפי ז'אנר"><span class="b-chips-label">ז'אנר</span><div class="b-chips-row" id="b-genres"></div></div>
         <div class="b-chips" aria-label="סינון לפי תיקייה"><span class="b-chips-label">תיקייה</span><div class="b-chips-row" id="b-folders"></div></div>
+      </div>
+      <!-- ===== "הקש את הקצב": מקישים בקצב של שיר שיש בראש, והרשימה מציגה את המקצבים הקרובים לקצב הזה.
+           מקישים על העיגול (או במקש רווח כשהלוח פתוח). הפסקה של שתי שניות — מתחילים מחדש ===== -->
+      <div class="b-tap" id="b-tap" hidden>
+        <button type="button" class="b-tap-pad" aria-describedby="b-tap-hint"><span class="b-tap-ring" data-deco aria-hidden="true"></span><span class="b-tap-bpm num" aria-hidden="true">—</span><span class="b-tap-unit" aria-hidden="true">BPM</span><span class="sr">הקשה בקצב</span></button>
+        <div class="b-tap-side">
+          <h3 class="b-tap-title">הקישו בקצב של השיר שבראש</h3>
+          <p class="b-tap-hint" id="b-tap-hint">על העיגול, או במקש הרווח. אחרי 4 הקשות הרשימה מציגה את המקצבים הכי קרובים לקצב, גם אם הקשתם בחצי קצב או בכפול.</p>
+          <p class="b-tap-result" role="status" aria-live="polite"></p>
+          <div class="b-tap-act"><button type="button" class="btn btn-ghost b-tap-reset">להקיש מחדש</button><button type="button" class="b-tap-close">סגירה וביטול הסינון</button></div>
+        </div>
       </div>
       <div class="b-beats" id="b-beats"></div>
       <div class="b-empty" hidden><p>לא נמצאו מקצבים שמתאימים לסינון.</p><button type="button" class="btn btn-ghost b-clear">ניקוי הסינון</button></div>
@@ -319,10 +332,12 @@
 <script src="../assets/js/header.js?v=1127c"></script>
 <script src="../assets/js/forms.js?v=1126a"></script>
 <script src="../assets/js/logo-shape.js?v=1126a"></script>
-<script src="../assets/js/waves.js?v=1126d"></script>
+<script src="../assets/js/waves.js?v=1129a"></script>
 <script src="../assets/js/cart.js?v=1127c"></script>
 <script src="../assets/js/fav.js?v=1128a"></script>
-<script src="../assets/js/beats.js?v=1128b"></script>
+<script src="../assets/js/set.js?v=1128a"></script>
+<script src="../assets/js/beats.js?v=1128f"></script>
 <script src="../assets/js/sim.js?v=1127f"></script>
+<script src="../assets/js/tap.js?v=1128c"></script>
 </body>
 </html>

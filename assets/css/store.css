@@ -63,6 +63,69 @@
 .s-feat-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 .s-feat-price { font: 700 clamp(38px, 4vw, 54px)/1 var(--num); color: var(--ice); text-shadow: 0 0 30px rgba(86,250,255,.3); margin-inline-end: 10px; }
 
+/* ===== מחוץ לקופסה, אבן 5: "איזה אורגן מתאים לי?" =====
+   שלוש שאלות בטורים (בטלפון — אחת מתחת לשנייה), ומתחת ההתאמה: הכי מתאים בגדול ושתי אפשרויות קטנות */
+.s-quiz { padding: 10px 0 30px; }
+.q-card { padding: clamp(22px, 3.6vw, 46px); background: linear-gradient(160deg, rgba(122,92,255,.07), rgba(86,250,255,.04) 55%, rgba(255,255,255,.01)); }
+.q-head .sec-title { margin: 10px 0 8px; }
+.q-lead { margin: 0 0 26px; color: #b9c7dc; font-size: 17px; line-height: 1.6; max-width: 62ch; }
+.q-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 26px); }
+.q-q { margin: 0; padding: 0; border: 0; min-width: 0; }
+.q-q legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 12px; font: 700 19px/1.2 var(--head); color: #fff; }
+.q-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(181,252,254,.35); font-size: 14px; color: var(--ice); flex: none; }
+.q-opts { display: grid; gap: 8px; }
+.q-opt { position: relative; display: block; cursor: pointer; }
+/* הכפתור האמיתי (בשביל המקלדת וקורא המסך) שקוף מעל התיבה המעוצבת */
+.q-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.q-box { display: grid; grid-template-columns: 22px 1fr; column-gap: 12px; align-items: center; min-height: 58px; padding: 10px 16px; border-radius: 16px;
+  border: 1px solid var(--line); background: rgba(3, 6, 20, .55); transition: border-color .3s var(--ease), background-color .3s var(--ease); }
+.q-box svg { grid-row: span 2; width: 22px; height: 22px; padding: 3px; border-radius: 50%; border: 1px solid rgba(181,252,254,.3); color: transparent;
+  transition: color .25s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease); }
+.q-box b { font-weight: 600; font-size: 16.5px; color: #e3ebf7; }
+.q-box small { font-size: 13.5px; color: var(--muted); }
+.q-opt:hover .q-box { border-color: rgba(181,252,254,.35); }
+.q-opt input:checked + .q-box { border-color: rgba(86,250,255,.65); background: rgba(86,250,255,.08); }
+.q-opt input:checked + .q-box svg { color: #021018; background: var(--cyan); border-color: var(--cyan); }
+.q-opt input:focus-visible + .q-box { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.q-result { margin-top: 30px; padding-top: 26px; border-top: 1px solid rgba(181,252,254,.12); }
+.q-wait { margin: 0; text-align: center; color: var(--muted); font-size: 16px; }
+.q-pick[hidden] { display: none; }
+.q-pick { display: grid; background: rgba(3, 6, 20, .5); }
+.q-pick .p-photo { aspect-ratio: 16 / 10; }
+.q-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+.q-tag { font-size: 13px; font-weight: 700; color: var(--teal); letter-spacing: .06em; }
+.q-name { margin: 0; font: 700 22px/1.2 var(--head); color: #fff; }
+.q-why { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; flex: 1; }
+.q-why li { position: relative; padding-inline-start: 22px; color: #b9c7dc; font-size: 15px; line-height: 1.5; }
+.q-why li::before { content: ""; position: absolute; inset-inline-start: 4px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: rgba(181,252,254,.35); }
+.q-why li.ok { color: #e3ebf7; }
+.q-why li.ok::before { content: "✓"; width: auto; height: auto; top: 0; inset-inline-start: 0; background: none; color: var(--cyan); font-weight: 700; }
+.q-why li.fit { color: var(--ice); font-weight: 600; padding-inline-start: 0; display: flex; gap: 8px; align-items: center; }
+.q-why li.fit::before { display: none; }
+.q-why li.warn { color: #f3d9a4; }
+.q-why li.warn::before { background: #f3c46b; }
+.q-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(181,252,254,.1); }
+.q-price { font: 700 26px/1 var(--num); color: var(--ice); }
+.q-go { --h: 48px; padding: 0 22px; font-size: 16px; }
+/* הכי מתאים: גדול, תמונה לצד הגוף, עם הילה */
+.q-best .q-pick { grid-template-columns: 1fr 1.15fr; border-color: rgba(86,250,255,.4); box-shadow: 0 0 0 1px rgba(86,250,255,.15), 0 24px 60px rgba(0,0,0,.35), 0 0 60px rgba(86,250,255,.08); }
+.q-best .q-pick .p-photo { aspect-ratio: auto; height: 100%; min-height: 260px; }
+.q-best .q-body { padding: clamp(20px, 2.6vw, 32px); }
+.q-best .q-name { font-size: clamp(26px, 2.6vw, 34px); }
+.q-best .q-tag { color: var(--cyan); }
+.q-best .q-price { font-size: 34px; text-shadow: 0 0 30px rgba(86,250,255,.3); }
+.q-alts-title { margin: 26px 0 12px; font: 700 18px/1.2 var(--head); color: #dfe8f5; }
+.q-alts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.q-alts .q-pick { grid-template-columns: 150px 1fr; }
+.q-alts .q-pick .p-photo { aspect-ratio: auto; height: 100%; }
+.q-alts .q-pick .p-ph strong { font-size: 30px; }
+.q-alts .q-go { --h: 42px; padding: 0 16px; font-size: 15px; }
+.q-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+/* כניסה בכל החלפת התאמה: הזזה קטנה ושקיפות, אחד אחרי השני */
+.q-pick { opacity: 0; transform: translateY(12px); }
+.q-pick.q-in { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--k, 0) * 80ms); }
+
 /* ===== חיפוש וסינון ===== */
 .s-shop { padding: 30px 0 80px; }
 .s-tools { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -144,5 +207,25 @@ html.panel-open, html.panel-open body { overflow: hidden; }
   /* בטלפון החלונית עולה מלמטה */
   .pp-in { top: auto; height: min(92svh, 100%); width: 100%; border-inline-start: 0; border-top: 1px solid var(--line); border-radius: 26px 26px 0 0; transform: translateY(104%); }
 }
+@media (max-width: 900px) {
+  .q-form { grid-template-columns: 1fr; gap: 22px; }
+  /* בטלפון שלוש התשובות של כל שאלה בשורה אחת, קצרות */
+  .q-opts { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .q-box { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 4px; min-height: 0; padding: 12px 6px; }
+  .q-box svg { grid-row: auto; width: 20px; height: 20px; }
+  .q-box b { font-size: 15px; line-height: 1.25; }
+  .q-box small { font-size: 12px; line-height: 1.3; }
+  .q-best .q-pick, .q-alts .q-pick { grid-template-columns: 1fr; }
+  .q-best .q-pick .p-photo { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+  .q-alts { grid-template-columns: 1fr; }
+  /* בטלפון שתי האפשרויות הנוספות בלי תמונה: בפס צר וגבוה התמונה נראית ריקה */
+  .q-alts .q-pick { grid-template-columns: 1fr; }
+  .q-alts .q-visual { display: none; }
+  .q-alts .q-why li:not(.ok):not(.fit):not(.warn) { display: none; }
+  .q-alts .q-body { padding: 14px; }
+  .q-alts .q-name { font-size: 18px; }
+  .q-alts .q-foot { flex-direction: column; align-items: stretch; }
+}
 @media (max-width: 380px) { .s-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .q-pick, .q-pick.q-in { transition: none; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .s-feat-sweep { animation: none; } .pp-in, .s-chip-ind { transition: none; } .s-title, .s-lead, .s-note, .octave { animation: none; } }
