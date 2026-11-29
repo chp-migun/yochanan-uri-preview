@@ -134,6 +134,7 @@
           r.orig.forEach((el) => {
             const c = el.cloneNode(true);
             c.setAttribute("data-copy", ""); c.setAttribute("aria-hidden", "true"); c.setAttribute("tabindex", "-1");
+            c.querySelectorAll("a, button").forEach((x) => x.setAttribute("tabindex", "-1"));   /* בקוביית סט: הקישור וכפתור הטעימה */
             r.belt.appendChild(c);
           });
         }
@@ -156,7 +157,9 @@
         if (Math.abs(dy) > 300) dy = 0;
         boost = Math.max(-1400, Math.min(1400, boost + dy * 9)) * Math.pow(.06, dt);
         rows.forEach((r) => {
-          r.hold += (r.holdT - r.hold) * Math.min(1, dt * 5);
+          /* בזמן טעימה מסט (play.js מסמן .is-tasting) — השורה עומדת, כדי שהקובייה לא תברח */
+          const want = r.row.classList.contains("is-tasting") ? 0 : r.holdT;
+          r.hold += (want - r.hold) * Math.min(1, dt * 5);
           r.pos += (BASE * r.hold + boost) * r.dir * dt;
           const x = ((r.pos % r.W) + r.W) % r.W;
           r.belt.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;

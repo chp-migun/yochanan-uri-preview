@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/css/base.css?v=1129h">
 <script src="assets/js/loader.js?v=1129d" async></script>
 <link rel="stylesheet" href="assets/css/site.css?v=1126d">
-<link rel="stylesheet" href="assets/css/home.css?v=1129g">
+<link rel="stylesheet" href="assets/css/home.css?v=1129j">
 </head>
 <body>
 <!-- מסך כניסה קצר: ה-Y נבנה מקווים ואז צוללים לתוכו (פעם אחת בכל ביקור; העיצוב ב-home.css) -->
@@ -114,6 +114,16 @@
             <a class="btn btn-main" href="all-rhythms/">לכל המקצבים</a>
             <a class="btn btn-ghost" href="https://yochananuri.com/contact/">לכל שאלה</a>
           </div>
+          <!-- "שמע מקצב": מנגן מקצב אמיתי מאחד הסטים, והגלים ברקע זזים לפי המוזיקה (play.js) -->
+          <div class="h-play">
+            <button class="h-play-btn" type="button" aria-pressed="false" aria-label="נגינה: מקצב מתוך הסטים"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+            <span class="h-play-txt" aria-live="polite">
+              <span class="h-play-k">שמע מקצב</span>
+              <span class="h-play-m">5 מקצבים · אחד מכל סט</span>
+            </span>
+            <button class="h-play-next" type="button" aria-label="המקצב הבא">הבא <span aria-hidden="true">←</span></button>
+            <i class="h-play-bar" aria-hidden="true"><b></b></i>
+          </div>
         </div>
       </div>
       <div class="hero-fade" aria-hidden="true"></div>
@@ -200,11 +210,12 @@
     <div class="who-rows reveal">
       <div class="who-row" data-dir="-1">
         <div class="who-belt">
-          <a class="wc wc-set" href="https://yochananuri.com/product/maestro/"><img src="assets/img/set-maestro.webp" alt="" width="975" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>מאסטרו</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
-          <a class="wc wc-set" href="https://yochananuri.com/product/premium/"><img src="assets/img/set-premium.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>פלטינום</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
-          <a class="wc wc-set" href="https://yochananuri.com/product/electronic/"><img src="assets/img/set-electronic.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>אלקטרוני</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
-          <a class="wc wc-set" href="https://yochananuri.com/product/acoustic/"><img src="assets/img/set-acoustic.webp" alt="" width="706" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>אקוסטי</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
-          <a class="wc wc-set" href="https://yochananuri.com/product/sultan-motif/"><img src="assets/img/set-sultan.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>סולטון + מוטיף</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a>
+          <!-- כל קובייה: קישור לדף הסט + כפתור טעימה (play.js, לפי data-k). הכפתור מחוץ לקישור — כפתור בתוך קישור אסור -->
+          <div class="wc wc-set" data-k="maestro"><a class="wc-link" href="https://yochananuri.com/product/maestro/"><img src="assets/img/set-maestro.webp" alt="" width="975" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>מאסטרו</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a><button class="wc-play" type="button" aria-label="טעימה מסט מאסטרו"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><span class="wc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i class="wc-bar" aria-hidden="true"></i></div>
+          <div class="wc wc-set" data-k="premium"><a class="wc-link" href="https://yochananuri.com/product/premium/"><img src="assets/img/set-premium.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>פלטינום</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a><button class="wc-play" type="button" aria-label="טעימה מסט פלטינום"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><span class="wc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i class="wc-bar" aria-hidden="true"></i></div>
+          <div class="wc wc-set" data-k="electronic"><a class="wc-link" href="https://yochananuri.com/product/electronic/"><img src="assets/img/set-electronic.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>אלקטרוני</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a><button class="wc-play" type="button" aria-label="טעימה מסט אלקטרוני"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><span class="wc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i class="wc-bar" aria-hidden="true"></i></div>
+          <div class="wc wc-set" data-k="acoustic"><a class="wc-link" href="https://yochananuri.com/product/acoustic/"><img src="assets/img/set-acoustic.webp" alt="" width="706" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>אקוסטי</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a><button class="wc-play" type="button" aria-label="טעימה מסט אקוסטי"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><span class="wc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i class="wc-bar" aria-hidden="true"></i></div>
+          <div class="wc wc-set" data-k="sultan-motif"><a class="wc-link" href="https://yochananuri.com/product/sultan-motif/"><img src="assets/img/set-sultan.webp" alt="" width="547" height="304" loading="lazy" decoding="async"><span class="wc-set-body"><small>סט</small><b>סולטון + מוטיף</b><span class="wc-go">לפרטים <span aria-hidden="true">←</span></span></span></a><button class="wc-play" type="button" aria-label="טעימה מסט סולטון + מוטיף"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><span class="wc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><i class="wc-bar" aria-hidden="true"></i></div>
         </div>
       </div>
     </div>
@@ -519,13 +530,22 @@
   <div class="wrap foot-base"><a href="https://yochananuri.com/terms_and_conditions/">תקנון האתר ומדיניות הפרטיות</a></div>
 </footer>
 
+<!-- נגן קטן שצף בפינה כשהמקצב מהפתיח ממשיך להתנגן והפתיח כבר מאחור (play.js) -->
+<div class="h-mini" aria-label="מקצב מתנגן">
+  <button class="h-mini-top" type="button" aria-label="חזרה לפתיח"><span class="yu-y" aria-hidden="true"></span><span class="h-mini-n"></span></button>
+  <button class="h-mini-btn" type="button" aria-label="השהיה"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+</div>
+<!-- חמשת המקצבים, אחד מכל סט — נכתב על ידי tools/build_home_play.js -->
+<!--PLAY--><script type="application/json" id="h-play-data">[{"n":"Freilach 05","s":"מאסטרו","k":"maestro","u":"/product/tyros5-freilach-05/","a":"https://yochananuri.com/wp-content/uploads/סולטון_05.mp3","b":168,"d":137.14,"w":[75,53,82,56,69,79,68,90,59,62,83,87,85,84,82,81,83,85,80,77,83,82,83,76,79,78,73,80,81,77,80,92,89,88,95,99,89,89,88,87,82,74,78,80,80,74,76,72,79,78,76,86,82,87,82,92,81,83,85,77,81,75,84,84,80,86,83,85,82,83,81,79,80,80,74,80,85,79,81,80,79,82,77,84,82,80,83,81,80,80,77,80,78,86,86,84,83,83,86,86,79,76,80,85,87,84,76,79,80,80,78,81,55,88,91,91,68,58,56,6]},{"n":"Rock 02","s":"פלטינום","k":"premium","u":"/product/tyros5-rock-02/","a":"https://yochananuri.com/wp-content/uploads/Rock-02_01.mp3","b":168,"d":27.56,"w":[75,68,67,88,73,99,77,73,77,61,79,72,61,81,67,67,78,66,76,74,63,81,69,65,81,69,53,66,80,57,77,27,85,60,82,73,61,26,71,66,59,48,70,84,91,51,58,95,61,59,22,76,65,60,56,76,78,76,41,37,32,31,50,63,46,40,33,33,30,22,77,40,40,40,63,37,58,56,60,71,66,89,71,73,82,55,74,78,60,74,73,65,70,72,73,70,68,76,64,64,83,64,46,51,65,58,63,39,72,28,8,5,3,2,2,1,1,0,0,0]},{"n":"V26 Dance 01 x1","s":"אלקטרוני","k":"electronic","u":"/product/tyros5-dance-01/","a":"https://yochananuri.com/wp-content/uploads/דאנס_01.mp3","b":130,"d":350.82,"w":[74,86,85,85,86,82,85,85,83,82,84,80,83,86,85,83,84,86,85,84,86,85,78,83,82,82,84,80,69,79,82,85,82,84,75,66,67,73,84,85,86,82,83,79,77,77,79,79,83,82,82,83,85,78,74,70,74,81,82,82,86,86,86,88,86,83,84,83,83,84,85,68,69,71,71,71,85,86,86,86,85,82,83,85,85,85,86,89,85,88,85,86,86,88,86,89,86,78,75,73,72,72,82,83,83,81,83,84,81,84,85,89,87,92,94,99,95,89,27,26]},{"n":"Ballad 01","s":"אקוסטי","k":"acoustic","u":"/product/tyros5-ballad-01/","a":"https://yochananuri.com/wp-content/uploads/0-Ballad-01.mp3","b":67,"d":121.89,"w":[4,16,33,40,36,28,30,39,24,26,44,42,40,37,39,28,52,58,60,69,52,61,61,59,67,71,68,58,59,58,57,69,69,54,55,60,45,43,49,61,45,56,70,73,81,99,92,79,82,66,68,79,83,80,73,82,68,61,71,91,83,64,66,72,72,65,74,82,77,82,82,84,80,83,85,79,80,84,85,73,83,95,88,71,77,82,70,80,79,77,80,77,75,79,72,78,78,87,85,74,86,92,92,79,77,90,82,73,99,96,82,75,94,92,86,32,23,19,12,6]},{"n":"Freilach 01","s":"סולטון + מוטיף","k":"sultan-motif","u":"/product/tyros5-freilach-01/","a":"https://yochananuri.com/wp-content/uploads/סולטון_01.mp3","b":168,"d":182.33,"w":[56,47,64,46,66,63,55,52,62,80,89,89,95,89,88,76,88,89,94,94,87,96,85,88,85,92,92,95,98,96,90,80,84,88,88,88,83,89,92,79,86,84,87,96,94,89,85,83,87,89,86,91,87,85,87,87,90,88,87,89,85,87,87,93,90,89,87,90,87,88,83,89,84,88,81,83,86,86,90,89,87,86,89,89,81,91,91,86,88,79,86,87,94,86,88,91,92,87,87,89,90,93,86,90,90,89,85,84,94,86,77,79,84,46,80,76,99,38,58,8]}]</script><!--/PLAY-->
+
 <script src="assets/js/frame.js?v=1127a"></script>
 <script src="assets/js/motion.js?v=1127a"></script>
 <script src="assets/js/header.js?v=1127c"></script>
 <script src="assets/js/home.js?v=1126d"></script>
 <script src="assets/js/logo-shape.js?v=1126a"></script>
 <script src="assets/js/waves.js?v=1129a"></script>
-<script src="assets/js/story.js?v=1129d"></script>
+<script src="assets/js/story.js?v=1129e"></script>
+<script src="assets/js/play.js?v=1129c"></script>
 <script src="assets/js/reviews.js?v=1126a"></script>
 <script src="assets/js/forms.js?v=1126a"></script>
 </body>

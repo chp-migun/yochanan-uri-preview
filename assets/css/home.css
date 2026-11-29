@@ -176,7 +176,35 @@
 .wc-set { width: 300px; height: 170px; }
 .wc-set img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .wc-set:hover img { transform: scale(1.06); }
-.wc-set::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(2, 3, 13, .92), rgba(2, 3, 13, .2) 60%, transparent); }
+/* הקישור ממלא את כל הקובייה; ההצללה בתוכו (אחרת היא הייתה מכסה אותו וחוסמת את הלחיצה) */
+.wc-link { position: absolute; inset: 0; display: block; }
+.wc-link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(2, 3, 13, .92), rgba(2, 3, 13, .2) 60%, transparent); }
+/* ===== דף הבית מנגן — אבן 2: טעימה מכל סט (play.js) =====
+   כפתור נגינה בפינה. בזמן טעימה: הכפתור מתחלף בהשהיה, חמישה פסים קופצים לפי עוצמת המוזיקה (--e, מ-play.js),
+   ופס דק בתחתית מראה כמה נשאר מ-15 השניות (--t). */
+.wc-play {
+  position: absolute; z-index: 2; top: 12px; inset-inline-start: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(140deg, var(--cyan), var(--ice)); color: #021018; box-shadow: 0 0 18px rgba(86, 250, 255, .35);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.wc-play::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.wc-play:hover { transform: scale(1.08); box-shadow: 0 0 28px rgba(86, 250, 255, .55); }
+.wc-play svg { width: 20px; height: 20px; }
+.wc-play .i-pause, .wc-set.tasting .wc-play .i-play { display: none; }
+.wc-set.tasting .wc-play .i-pause { display: block; }
+.wc-set.tasting { border-color: rgba(86, 250, 255, .6); box-shadow: 0 0 0 1px rgba(86, 250, 255, .25), 0 0 34px rgba(86, 250, 255, .18); }
+.wc-eq { position: absolute; z-index: 2; top: 24px; inset-inline-start: 66px; display: flex; align-items: center; gap: 3px; height: 22px;
+  opacity: 0; transition: opacity .3s var(--ease); pointer-events: none; }
+.wc-eq i { width: 3px; height: 100%; border-radius: 2px; background: var(--ice); transform-origin: center; transform: scaleY(.15); }
+.wc-set.tasting .wc-eq { opacity: 1; }
+.wc-set.tasting .wc-eq i:nth-child(1) { transform: scaleY(calc(.15 + var(--e, 0) * .55)); }
+.wc-set.tasting .wc-eq i:nth-child(2) { transform: scaleY(calc(.15 + var(--e, 0) * .85)); }
+.wc-set.tasting .wc-eq i:nth-child(3) { transform: scaleY(calc(.15 + var(--e, 0))); }
+.wc-set.tasting .wc-eq i:nth-child(4) { transform: scaleY(calc(.15 + var(--e, 0) * .7)); }
+.wc-set.tasting .wc-eq i:nth-child(5) { transform: scaleY(calc(.15 + var(--e, 0) * .4)); }
+.wc-bar { position: absolute; z-index: 2; inset: auto 0 0; height: 3px; background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transform-origin: left; transform: scaleX(var(--t, 0)); opacity: 0; pointer-events: none; }
+.wc-set.tasting .wc-bar { opacity: 1; }
 .wc-set-body { position: absolute; inset: auto 0 0; z-index: 1; display: flex; align-items: flex-end; gap: 8px; padding: 14px 18px; }
 .wc-set-body small { color: var(--teal); font-size: 13px; letter-spacing: .08em; margin-bottom: 4px; }
 .wc-set-body b { font: 700 24px/1 var(--head); color: #fff; }
@@ -274,6 +302,8 @@
   .wc-name { font-size: 20px; } .wc-name::after { margin-top: 7px; width: 34px; }
   .wc-text { font-size: 13px; line-height: 1.45; -webkit-line-clamp: 4; }
   .wc-set { width: 220px; height: 130px; }
+  .wc-play { width: 40px; height: 40px; top: 10px; inset-inline-start: 10px; }
+  .wc-eq { top: 19px; inset-inline-start: 58px; height: 20px; }
   .wc-set-body { padding: 10px 13px; } .wc-set-body b { font-size: 19px; } .wc-go { font-size: 12.5px; }
   /* פרק 2 בטלפון: הקו אנכי בצד ימין, מלמעלה למטה; התחנות ב-1/6, 1/2 ו-5/6 מגובה הקו, והכרטיסים לשמאלו */
   .usp { height: 260vh; height: 260svh; margin-top: -124vh; margin-top: -124svh;   /* 100 + 15% של 160 */
@@ -472,3 +502,65 @@
 @keyframes yi-out { to { opacity: 0; visibility: hidden; } }
 .no-intro .yu-intro { display: none; }
 @media (prefers-reduced-motion: reduce) { .yu-intro { display: none; } }
+
+/* ===== דף הבית מנגן — אבן 1: "שמע מקצב" בפתיח (play.js) =====
+   כפתור עגול עם שם המקצב לידו, "הבא", ופס התקדמות דק בתחתית. בזמן נגינה המסגרת נדלקת. */
+.h-play {
+  position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; min-height: 64px;
+  padding: 8px 8px 8px 20px; border-radius: 999px; border: 1px solid var(--line); background: rgba(6, 10, 31, .6);
+  overflow: hidden; text-align: start; animation: rise 1s var(--ease) 1s both;
+  transition: border-color .4s var(--ease), box-shadow .4s var(--ease);
+}
+.h-play.playing { border-color: rgba(86, 250, 255, .5); box-shadow: 0 0 26px rgba(86, 250, 255, .18); }
+.h-play-btn {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; position: relative;
+  background: linear-gradient(140deg, var(--cyan), var(--ice)); color: #021018; box-shadow: 0 0 22px rgba(86, 250, 255, .3);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.h-play-btn:hover { transform: scale(1.07); box-shadow: 0 0 30px rgba(86, 250, 255, .5); }
+.h-play-btn svg, .h-mini-btn svg { width: 22px; height: 22px; }
+.h-play .i-pause, .h-play.playing .i-play, .h-mini .i-pause, .h-mini.playing .i-play { display: none; }
+.h-play.playing .i-pause, .h-mini.playing .i-pause { display: block; }
+.h-play-txt { display: grid; gap: 2px; min-width: 0; }
+.h-play-k { font: 600 17px/1.3 var(--head); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-play-n { color: #fff; text-decoration: underline; text-decoration-color: rgba(181, 252, 254, .35); text-underline-offset: 4px; }
+.h-play-n:hover { color: var(--ice); text-decoration-color: var(--ice); }
+.h-play-m { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.h-play-next {
+  display: none; flex: none; align-items: center; gap: 6px; height: 40px; padding: 0 16px; margin-inline-start: 4px;
+  border-radius: 999px; border: 1px solid var(--line); background: rgba(181, 252, 254, .04); color: var(--ice); font-size: 15px;
+  transition: background .3s var(--ease), border-color .3s var(--ease);
+}
+.h-play.ready .h-play-next { display: inline-flex; }
+.h-play-next:hover { background: rgba(181, 252, 254, .1); border-color: rgba(181, 252, 254, .4); }
+.h-play-bar { position: absolute; inset: auto 22px 0; height: 2px; background: rgba(181, 252, 254, .08); pointer-events: none; }
+.h-play-bar b { display: block; height: 100%; background: linear-gradient(90deg, var(--violet), var(--cyan)); transform-origin: left; transform: scaleX(0); }
+
+/* הנגן הקטן בפינה — מופיע כשהפתיח מאחור והמקצב ממשיך */
+.h-mini {
+  position: fixed; z-index: 44; inset-inline-end: 16px; bottom: max(16px, env(safe-area-inset-bottom));   /* בצד שמאל — בטלפון הגל של "היתרונות" עובר בצד ימין */
+  display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px;
+  border: 1px solid rgba(86, 250, 255, .3); background: rgba(6, 10, 31, .94); box-shadow: 0 10px 40px rgba(0, 0, 0, .5), 0 0 24px rgba(86, 250, 255, .12);
+  opacity: 0; visibility: hidden; transform: translateY(130%);
+  transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .45s;
+}
+.h-mini.on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s; }
+.h-mini-top { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px 0 8px; border-radius: 999px; color: var(--text); font-size: 15px; }
+.h-mini-top:hover { background: rgba(181, 252, 254, .06); }
+.h-mini-top .yu-y { font-size: 24px; }
+.h-mini.playing .yu-y { animation: yu-coin 1.6s cubic-bezier(.6, 0, .2, 1) infinite; }
+.h-mini-n { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
+.h-mini-btn {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; position: relative;
+  background: linear-gradient(140deg, var(--cyan), var(--ice)); color: #021018;
+}
+@media (max-width: 700px) {
+  .h-play { display: flex; width: 100%; padding-inline-end: 6px; }
+  .h-play-next { margin-inline-start: auto; padding: 0 12px; }
+  .h-play-k { font-size: 16px; }
+  .h-mini-n { max-width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-play { animation: none; }
+  .h-mini.playing .yu-y { animation: none; }
+}
