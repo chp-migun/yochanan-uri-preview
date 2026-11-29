@@ -267,10 +267,11 @@
 .follow-row .btn { --h: 48px; padding: 0 20px; font-size: 16px; }
 
 /* ===== פרק 5: המספרים =====
-   הקטע גבוה פי 2.2; .stats-pin מוצמד. מאחור שלוש שכבות ספרות ענקיות שקופות (.ghost) שזזות לרוחב במהירויות שונות. */
-.stats { position: relative; height: 220vh; height: 220svh; }
-.stats-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
-  display: flex; align-items: center; padding-top: 50px; isolation: isolate; }
+   פרק רגיל (29/11, חיים: עד אז היה מוצמד והספירה הייתה צמודה לגלילה — מי שעצר באמצע ראה מספר חלקי).
+   המספרים נספרים פעם אחת כשהם מגיעים למסך (motion.js). מאחור שלוש שכבות ספרות ענקיות שקופות (.ghost) שזזות לרוחב. */
+.stats { position: relative; }
+.stats-pin { position: relative; min-height: 560px; overflow: hidden;
+  display: flex; align-items: center; padding: clamp(80px, 10vw, 130px) 0; isolation: isolate; }
 .stats-pin::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background: radial-gradient(60% 50% at 50% 60%, rgba(35, 132, 216, .14), transparent 70%); }
 .stats-pin > .wrap { width: min(1200px, 100% - 32px); }

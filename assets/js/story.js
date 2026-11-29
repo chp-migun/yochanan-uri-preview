@@ -260,18 +260,20 @@
   }
 
   /* ===== פרק 5: המספרים =====
-     הספירה צמודה לגלילה: גוללים לאט — עולים לאט, חוזרים למעלה — יורדים. כל עמודה עולה בתורה.
-     שלוש שכבות של ספרות ענקיות זזות לרוחב, כל אחת במהירות אחרת (עומק), ובעכבר כל אחת בעוצמה אחרת.
-     את המספר כותבים רק כשהוא באמת משתנה. */
+     29/11 (חיים): הפרק כבר לא מוצמד, והספירה לא צמודה לגלילה — מי שעצר באמצע ראה מספר חלקי ("לא משקף את המציאות").
+     הספירה עצמה ב-motion.js ([data-count]): פעם אחת כשהמספר מגיע למסך, ותמיד עד המספר האמיתי.
+     כאן נשארו רק שלוש שכבות הספרות הענקיות שברקע — קישוט שזז לרוחב לפי מקום הפרק במסך, כל שכבה במהירות אחרת (עומק),
+     ובעכבר כל אחת בעוצמה אחרת. */
   const stats = document.querySelector(".stats");
   if (stats && !still) {
-    const cols = [...stats.querySelectorAll(".stat")].map((el) => { const b = el.querySelector("b"); return { el, b, to: +(b.dataset.to || 0), shown: null }; });
+    /* המספרים מחכים ב-0 עד שהספירה מתחילה (אחרת רואים לרגע את המספר האמיתי, ואז קפיצה ל-0) */
+    stats.querySelectorAll("[data-count]").forEach((b) => { if (!b.dataset.counted) b.textContent = "0"; });
     const ghosts = [...stats.querySelectorAll(".ghost")].map((el) => ({ el, depth: +el.dataset.depth }));
-    cols.forEach((c) => { if (c.to) { c.b.textContent = "0"; c.shown = 0; } });
     let tx = 0, ty = 0, mx = 0, my = 0, lastP = -1;
     const job = YU_FRAME.add({
       live: false,
-      read() { const r = stats.getBoundingClientRect(), vh = innerHeight; return onScreen(r, vh) ? { p: progress(r, vh), vw: innerWidth } : { off: true }; },
+      /* p: 0 כשהפרק נכנס מלמטה, 1 כשהוא יוצא למעלה */
+      read() { const r = stats.getBoundingClientRect(), vh = innerHeight; return onScreen(r, vh) ? { p: clamp((vh - r.top) / (vh + r.height)), vw: innerWidth } : { off: true }; },
       write(m) {
         if (m.off) { job.live = false; return; }
         mx += (tx - mx) * .07; my += (ty - my) * .07;
@@ -282,19 +284,6 @@
         ghosts.forEach((g) => {
           const dir = g.depth % 2 ? 1 : -1;
           g.el.style.transform = `translate3d(${((m.p - .5) * m.vw * .22 * g.depth * dir + mx * -14 * g.depth).toFixed(1)}px, ${(my * -9 * g.depth).toFixed(1)}px, 0)`;
-        });
-        /* העמודות: עולות בתורן, והמספרים נספרים לפי הגלילה */
-        cols.forEach((c, i) => {
-          const a = easeOut(seg(m.p, .04 + i * .07, .3 + i * .07));
-          c.el.style.opacity = (.15 + .85 * a).toFixed(3);
-          c.el.style.transform = `translate3d(0, ${((1 - a) * 50).toFixed(1)}px, 0)`;
-          if (c.to) {
-            const v = Math.round(c.to * easeOut(seg(m.p, .1 + i * .06, .62 + i * .04)));
-            if (v !== c.shown) { c.shown = v; c.b.textContent = v; }
-          } else {
-            /* "מאות": מילה, לא מספר — מתגדלת ונדלקת */
-            c.b.style.transform = `scale(${(.6 + .4 * a).toFixed(3)})`;
-          }
         });
         job.live = moving;
       },
