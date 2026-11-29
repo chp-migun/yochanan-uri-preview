@@ -31,6 +31,61 @@
 .hero-waves { display: block; width: 100%; height: 100%; animation: stage-in 2.4s var(--ease) both; }
 @keyframes stage-in { from { opacity: 0; transform: scale(1.08); } to { opacity: .9; transform: none; } }
 
+/* ===== יוחנן על הבמה (29/11, חיים: "משהו בחלון הראשון מרגיש משעמם") =====
+   שלוש שכבות עומק: הגלים מאחור (.hero-stage), יוחנן באמצע (.hero-yoch), קווי אור לפניו (.hero-front). הטקסט מעל הכל.
+   התמונה על רקע שחור מוחלט (tools/hero_yoch.py) ו"מתמזגת" (lighten): השחור נעלם, והגלים נראים דרכו ודרך החליפה הכהה.
+   המיזוג יושב על העטיפה עצמה — היא זו שזזה (will-change), ומיזוג על התמונה שבתוכה היה מתמזג רק עם העטיפה הריקה.
+   את העטיפה מזיז home.js; אנימציית הכניסה על התמונה שבתוכה, כדי לא לדרוס את ההזזה. */
+.hero-yoch {
+  /* 96 פיקסלים לפחות מהקצה — שם יושב פס אנשי הקשר הצף (site.css) */
+  position: absolute; z-index: 0; bottom: 0; inset-inline-end: max(96px, calc((100vw - 1240px) / 2));
+  height: min(92%, 940px); aspect-ratio: 1024 / 1536; pointer-events: none;
+  mix-blend-mode: lighten; will-change: transform, opacity; transform-origin: 50% 100%;
+}
+.hero-yoch img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  /* הקצוות נמסים: למטה (האורגן נחתך בתחתית המסך) ובצדדים */
+  -webkit-mask-image: linear-gradient(0deg, transparent 0, rgba(0,0,0,.2) 16%, #000 40%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(0deg, transparent 0, rgba(0,0,0,.2) 16%, #000 40%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: yoch-in 1.6s var(--ease) .35s both;
+}
+@keyframes yoch-in { from { opacity: 0; transform: translateY(6%) scale(.97); } to { opacity: 1; transform: none; } }
+/* קווי האור שלפניו: קו דק וזוהר רחב ושקוף מתחתיו (בלי filter — נצבע פעם אחת) */
+.hero-front { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;
+  will-change: transform, opacity; animation: rise 1.4s var(--ease) .9s both; }
+.hero-front path { fill: none; stroke: url(#hf-g); vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.hero-front .hf-line { stroke-width: 1.6; }
+.hero-front .hf-2 { stroke-width: 1; opacity: .6; }
+.hero-front .hf-3 { stroke-width: 1.1; opacity: .45; }
+.hero-front .hf-glow { stroke-width: 12; opacity: .14; }
+
+/* במסך רחב: הטקסט בצד ימין, יוחנן בצד שמאל.
+   (הקידומת .hero — כי ההגדרות הרגילות של הפתיח כתובות בהמשך הקובץ, ובלעדיה הן גוברות) */
+@media (min-width: 701px) {
+  .hero .hero-in { justify-items: start; text-align: start; }
+  .hero .hero-in > * { max-width: min(680px, 58%); }
+  .hero .hero-top, .hero .hero-sub { justify-items: start; }
+  .hero .hero-title { font-size: clamp(54px, 7.4vw, 120px); }
+  .hero .hero-lead { margin-inline: 0; max-width: 46ch; }
+  .hero .hero-cta { justify-content: flex-start; }
+}
+/* טאבלט: אותה חלוקה, יוחנן קטן יותר כדי שלא ייכנס מתחת לטקסט */
+@media (min-width: 701px) and (max-width: 1099px) {
+  .hero .hero-in > * { max-width: 55%; }
+  .hero-yoch { height: min(74%, 620px); inset-inline-end: 88px; }
+}
+/* טלפון: יוחנן בראש המסך (שם יש אזור ריק מעל הכותרת) — הפנים והגוף, בלי האורגן, ונמס כלפי מטה לתוך הכותרת.
+   השקיפות של העטיפה שייכת ל-home.js (היעלמות בגלילה) — לכן ההחלשה כאן היא בבהירות של התמונה */
+@media (max-width: 700px) {
+  .hero-yoch { top: 74px; bottom: auto; left: 50%; right: auto; translate: -50% 0; height: auto; width: min(84vw, 380px); aspect-ratio: 1024 / 1000; transform-origin: 50% 0; }
+  .hero-yoch img {
+    object-fit: cover; object-position: 50% 40%; filter: brightness(.75);
+    -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 92%), linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 40%, transparent 92%), linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  }
+}
+
 .hero-in { position: relative; text-align: center; display: grid; justify-items: center; }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 18px; border-radius: 999px;
@@ -474,7 +529,7 @@
 }
 /* מי שביקש פחות תנועה: פתיח רגיל בגובה מסך, בלי סצנה מוצמדת */
 @media (prefers-reduced-motion: reduce) {
-  .hero-title .wi, .hero-lead, .hero-cta, .hero-eyebrow, .hero-cue, .hero-waves { animation: none; }
+  .hero-title .wi, .hero-lead, .hero-cta, .hero-eyebrow, .hero-cue, .hero-waves, .hero-yoch img, .hero-front { animation: none; }
   .hero { height: auto; } .hero-pin { position: relative; }
   .usp { margin-top: 0; scroll-margin-top: 0; }     /* הפתיח לא מוצמד ולא דוהה — אין חפיפה */
 }

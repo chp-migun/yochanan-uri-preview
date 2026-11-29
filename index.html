@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/css/base.css?v=1129h">
 <script src="assets/js/loader.js?v=1129d" async></script>
 <link rel="stylesheet" href="assets/css/site.css?v=1126d">
-<link rel="stylesheet" href="assets/css/home.css?v=1129l">
+<link rel="stylesheet" href="assets/css/home.css?v=1129q">
 </head>
 <body>
 <!-- מסך כניסה קצר: ה-Y נבנה מקווים ואז צוללים לתוכו (פעם אחת בכל ביקור; העיצוב ב-home.css) -->
@@ -96,6 +96,16 @@
         <!-- קווי הגל מצוירים בזמן אמת (waves.js), חדים בכל מסך. במקום הסרטון 1080_1358-1.mp4, שהקווים בו היו מרוחים -->
         <canvas class="hero-waves"></canvas>
       </div>
+      <!-- יוחנן על הבמה (29/11): שכבת עומק אמצעית בין הגלים לקווי האור. התמונה "מתמזגת" עם הרקע — השחור שבה נעלם
+           והגלים נראים דרכו (tools/hero_yoch.py). home.js מזיז כל שכבה עם העכבר בעוצמה אחרת, ובגלילה יוחנן מתרחק ונעלם -->
+      <div class="hero-yoch" aria-hidden="true"><img src="assets/img/yochanan-stage.webp" alt="" width="1024" height="1536" fetchpriority="high" decoding="async"></div>
+      <svg class="hero-front" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="hf-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5cff" stop-opacity="0"/><stop offset=".3" stop-color="#7a5cff"/><stop offset=".6" stop-color="#56faff"/><stop offset="1" stop-color="#b5fcfe" stop-opacity="0"/></linearGradient></defs>
+        <path class="hf-glow" d="M-40 690 C 220 610, 420 780, 700 700 S 1180 600, 1480 680"/>
+        <path class="hf-line" d="M-40 690 C 220 610, 420 780, 700 700 S 1180 600, 1480 680"/>
+        <path class="hf-line hf-2" d="M-40 760 C 260 700, 520 840, 820 770 S 1220 690, 1480 750"/>
+        <path class="hf-line hf-3" d="M-40 610 C 180 560, 380 700, 640 640 S 1100 540, 1480 600"/>
+      </svg>
       <div class="hero-light" aria-hidden="true"></div>
       <div class="hero-in wrap">
         <div class="hero-top">
@@ -533,7 +543,7 @@
 <script src="assets/js/frame.js?v=1127a"></script>
 <script src="assets/js/motion.js?v=1127a"></script>
 <script src="assets/js/header.js?v=1127c"></script>
-<script src="assets/js/home.js?v=1126d"></script>
+<script src="assets/js/home.js?v=1129a"></script>
 <script src="assets/js/logo-shape.js?v=1126a"></script>
 <script src="assets/js/waves.js?v=1129a"></script>
 <script src="assets/js/story.js?v=1129i"></script>

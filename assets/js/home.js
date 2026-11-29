@@ -29,6 +29,7 @@
      במחשב: העכבר מטה את הגל בתלת-ממד ומזיז את האור שמאחורי הכותרת. הכל נכתב יחד, פעם אחת בפריים. */
   const top = hero.querySelector(".hero-top"), sub = hero.querySelector(".hero-sub"), fade = hero.querySelector(".hero-fade");
   const cue = hero.querySelector(".hero-cue"), light = hero.querySelector(".hero-light");
+  const yoch = hero.querySelector(".hero-yoch"), front = hero.querySelector(".hero-front");
   const words = [...hero.querySelectorAll(".hero-title .w")].map((el) => { const [fx, fy] = el.dataset.fly.split(",").map(Number); return { el, fx, fy }; });
   const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -51,6 +52,16 @@
       wv.zoom = 1 + s * 1.9;
       wv.px = lx; wv.py = ly; wv.hot = light.classList.contains("on") ? 1 - seg(p, 0, .4) : 0;
       stage.style.transform = `translate3d(${Math.round(mx * -16)}px, ${Math.round(my * -10)}px, 0)`;
+      /* יוחנן על הבמה: שלוש שכבות עומק — הגלים (16), יוחנן (34), קווי האור שלפניו (70). ככל שקרוב יותר — זז יותר עם העכבר.
+         בצלילה: יוחנן מתקרב מעט ונעלם עד שליש הדרך; הקווים שלפניו "עוברים" את המצלמה — גדלים מהר ונעלמים קודם */
+      if (yoch) {
+        yoch.style.transform = `translate3d(${(mx * -34).toFixed(1)}px, ${(my * -14 + s * 60).toFixed(1)}px, 0) scale(${(1 + s * .35).toFixed(3)})`;
+        yoch.style.opacity = (1 - seg(p, .1, .42)).toFixed(3);
+      }
+      if (front) {
+        front.style.transform = `translate3d(${(mx * -70).toFixed(1)}px, ${(my * -30).toFixed(1)}px, 0) scale(${(1 + s * 2.2).toFixed(3)})`;
+        front.style.opacity = (1 - seg(p, .05, .3)).toFixed(3);
+      }
       /* האור */
       light.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
       if (p !== lastP) {
